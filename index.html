@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -82,6 +82,20 @@
       --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
       --col-max: 720px;
+    }
+
+    html[data-lang="ja"] {
+      --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+      --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "BIZ UDMincho", "MS PMincho", Georgia, serif;
+    }
+
+    html[data-lang="en"] .lang-ja,
+    html[data-lang="ja"] .lang-en {
+      display: none !important;
+    }
+
+    html[data-lang="ja"] .card__note {
+      font-style: normal;
     }
 
     *, *::before, *::after {
@@ -230,8 +244,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      min-height: 52px;
+      gap: 0.65rem;
+      min-height: 58px;
+      padding-top: 0.35rem;
+      padding-bottom: 0.35rem;
     }
 
     .brand {
@@ -270,11 +286,70 @@
       text-overflow: ellipsis;
     }
 
+    .topbar__actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    /* Language Switcher — Indigo Lacquer × Vermilion Active Seal (44px+ tap targets) */
+    .lang-switch {
+      display: inline-flex;
+      align-items: stretch;
+      border: 1px solid var(--line-indigo-strong);
+      background: rgba(9, 15, 25, 0.88);
+      border-radius: 3px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .lang-switch__btn {
+      appearance: none;
+      border: 0;
+      margin: 0;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: var(--ivory-muted);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .lang-switch__btn + .lang-switch__btn {
+      border-left: 1px solid var(--line-indigo-strong);
+    }
+
+    .lang-switch__btn:hover:not([aria-pressed="true"]) {
+      background: rgba(40, 69, 105, 0.44);
+      color: var(--ivory);
+    }
+
+    .lang-switch__btn[aria-pressed="true"] {
+      background: var(--vermilion);
+      color: #ffffff;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
     .topbar__jump {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
       font-size: 0.76rem;
       font-weight: 600;
       color: #ffe3df;
-      padding: 0.3rem 0.68rem;
+      padding: 0 0.68rem;
       border: 1px solid rgba(220, 67, 54, 0.52);
       background: rgba(184, 41, 30, 0.22);
       border-radius: 2px;
@@ -1456,8 +1531,28 @@
       }
 
       .brand__title {
-        font-size: 0.76rem;
+        font-size: 0.75rem;
         letter-spacing: 0.04em;
+      }
+
+      .topbar__inner {
+        gap: 0.45rem;
+      }
+
+      .topbar__actions {
+        gap: 0.38rem;
+      }
+
+      .lang-switch__btn {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 0.58rem;
+        font-size: 0.75rem;
+      }
+
+      .topbar__jump {
+        padding: 0 0.52rem;
+        font-size: 0.72rem;
       }
 
       .hero {
@@ -1530,7 +1625,7 @@
   <!-- Subtle Washi Kozo Fiber Texture Overlay -->
   <div class="washi-grain" aria-hidden="true"></div>
 
-  <a class="skip-link" href="#item-01">Skip to Entry #01</a>
+  <a class="skip-link" href="#item-01"><span class="lang-en">Skip to Entry #01</span><span class="lang-ja" lang="ja">1本目へ移動</span></a>
 
   <div class="progress-bar" aria-hidden="true">
     <div class="progress-bar__fill" id="progressFill"></div>
@@ -1541,9 +1636,15 @@
     <div class="wrap topbar__inner">
       <a class="brand" href="#top">
         <span class="brand__seal" aria-hidden="true">綻</span>
-        <span class="brand__title">THINGS THAT SHOULD NOT BE THERE</span>
+        <span class="brand__title"><span class="lang-en">THINGS THAT SHOULD NOT BE THERE</span><span class="lang-ja" lang="ja">綻びの収集箱</span></span>
       </a>
-      <a class="topbar__jump" href="#story-01">Oku-chan ↓</a>
+      <div class="topbar__actions">
+        <div class="lang-switch" role="group" aria-label="Language" data-aria-en="Language" data-aria-ja="言語切替">
+          <button type="button" class="lang-switch__btn" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-switch__btn" data-set-lang="ja" aria-pressed="false" lang="ja">日本語</button>
+        </div>
+        <a class="topbar__jump" href="#story-01"><span class="lang-en">Oku-chan ↓</span><span class="lang-ja" lang="ja">おくちゃん ↓</span></a>
+      </div>
     </div>
   </header>
 
@@ -1551,25 +1652,25 @@
     <!-- =========================================================
          HERO — Moonlit Indigo Threshold & Trilingual Identity
          ========================================================= -->
-    <section class="hero" aria-label="Introduction">
+    <section class="hero" aria-label="Introduction" data-aria-en="Introduction" data-aria-ja="導入">
       <!-- Vertical Japanese Atmosphere Accent -->
       <div class="hero__vertical-jp" aria-hidden="true" lang="ja">日常の綻び　見知らぬ気配　海外版壱</div>
 
       <div class="wrap">
-        <div class="hero-hud" aria-label="Archive Telemetry">
+        <div class="hero-hud" aria-label="Archive Telemetry" data-aria-en="Archive Telemetry" data-aria-ja="記録情報">
           <span class="hero-hud__status">
             <span class="hero-hud__dot" aria-hidden="true"></span>
-            <span>ARCHIVE 01 // JAPANESE HORROR</span>
+            <span><span class="lang-en">ARCHIVE 01 // JAPANESE HORROR</span><span class="lang-ja" lang="ja">ARCHIVE 01 // 日本ホラー収集記録</span></span>
           </span>
           <span class="hero-hud__tc" lang="zh-Hant">日本怪談精選 18 則 ＋ 原創短篇導讀</span>
         </div>
 
         <div class="hero-masthead">
-          <h1 class="hero-title">THINGS THAT SHOULD NOT BE THERE</h1>
+          <h1 class="hero-title"><span class="lang-en">THINGS THAT SHOULD NOT BE THERE</span><span class="lang-ja" lang="ja">綻びの収集箱</span></h1>
           <div class="hero-subtitles">
             <span class="hero-subtitles__tc" lang="zh-Hant">不該存在的東西</span>
             <span class="hero-subtitles__sep" aria-hidden="true">◆</span>
-            <span class="hero-subtitles__jp" lang="ja">綻びの収集箱</span>
+            <span class="hero-subtitles__jp"><span class="lang-en" lang="ja">綻びの収集箱</span><span class="lang-ja" lang="en">THINGS THAT SHOULD NOT BE THERE</span></span>
           </div>
         </div>
 
@@ -1587,35 +1688,37 @@
             >
           </div>
           <figcaption class="hero-visual__cap">
-            <span>BOX-01 // TATAMI ROOM SPECIMEN</span>
-            <span class="hero-visual__cap-alert">● PRESENCE DETECTED</span>
+            <span><span class="lang-en">BOX-01 // TATAMI ROOM SPECIMEN</span><span class="lang-ja" lang="ja">BOX-01 // 和室収蔵箱・外観記録</span></span>
+            <span class="hero-visual__cap-alert"><span class="lang-en">● PRESENCE DETECTED</span><span class="lang-ja" lang="ja">● 気配検出</span></span>
           </figcaption>
         </figure>
 
         <p class="hero__catch">
-          One <span class="hero__catch-accent">quiet crack</span> hidden inside ordinary Japanese daily life.
+          <span class="lang-en">One <span class="hero__catch-accent">quiet crack</span> hidden inside ordinary Japanese daily life.</span>
+          <span class="lang-ja" lang="ja">見慣れた日本の日常に、静かな<span class="hero__catch-accent">ひとつの綻び</span>が潜んでいる。</span>
         </p>
         <p class="hero__catch-tc" lang="zh-Hant">在再熟悉不過的日本日常裡，靜靜混入了一道不該存在的裂縫。</p>
 
         <p class="hero__lead">
-          From 260,000-like viral clips and unsettling spirit photos to real-life <em>kaidan</em> whispered by only a few dozen people on Japanese social media. Scroll straight down from Japan's most talked-about scares to its quietest midnight encounters—ending at the sliding doors of our original short story, <em>Oku-chan</em>.
+          <span class="lang-en">From 260,000-like viral clips and unsettling spirit photos to real-life <em>kaidan</em> whispered by only a few dozen people on Japanese social media. Scroll straight down from Japan's most talked-about scares to its quietest midnight encounters—ending at the sliding doors of our original short story, <em>Oku-chan</em>.</span>
+          <span class="lang-ja" lang="ja">26万いいねを集めた話題のホラー映像や不穏な心霊写真から、日本のSNSで数十人しか目にしていない実話怪談まで。反響の大きい恐怖から深夜の静かな遭遇へと一本道で下り、最後にはオリジナル短編『おくちゃん』のふすまの前に辿り着きます。</span>
         </p>
 
-        <div class="teaser-box" aria-label="Highlights inside this archive">
+        <div class="teaser-box" aria-label="Highlights inside this archive" data-aria-en="Highlights inside this archive" data-aria-ja="今回の見どころ">
           <div>
-            <p class="teaser-box__label">INSIDE THIS BOX // 本期收錄亮點</p>
+            <p class="teaser-box__label"><span class="lang-en">INSIDE THIS BOX</span><span class="lang-ja" lang="ja">今回の収録内容</span> // 本期收錄亮點</p>
             <ul class="teaser-list">
               <li>
-                <span class="teaser-tag">260K</span>
-                <span>A dark living room at night—where nothing is supposed to be</span>
+                <span class="teaser-tag"><span class="lang-en">260K</span><span class="lang-ja" lang="ja">26万</span></span>
+                <span><span class="lang-en">A dark living room at night—where nothing is supposed to be</span><span class="lang-ja" lang="ja">夜の自宅リビング。何もないはずの暗がり</span></span>
               </li>
               <li>
-                <span class="teaser-tag">29K</span>
-                <span>A beloved teacher's catchphrase turns chilling after his arrest</span>
+                <span class="teaser-tag"><span class="lang-en">29K</span><span class="lang-ja" lang="ja">2.9万</span></span>
+                <span><span class="lang-en">A beloved teacher's catchphrase turns chilling after his arrest</span><span class="lang-ja" lang="ja">人気教師の口癖「流すぞ」が逮捕で反転</span></span>
               </li>
               <li>
-                <span class="teaser-tag teaser-tag--vermilion">STORY</span>
-                <span>"The closet was only 78 centimeters deep."</span>
+                <span class="teaser-tag teaser-tag--vermilion"><span class="lang-en">STORY</span><span class="lang-ja" lang="ja">短編</span></span>
+                <span><span class="lang-en">"The closet was only 78 centimeters deep."</span><span class="lang-ja" lang="ja">「押入れの奥行きは、七十八センチしかなかった。」</span></span>
               </li>
             </ul>
           </div>
@@ -1649,13 +1752,13 @@
               <line x1="86" y1="73" x2="86" y2="81" stroke="#ff6d61" stroke-width="1.4"/>
               <text x="60" y="72" fill="#ff857b" font-size="7.8" font-family="monospace" font-weight="700">78cm</text>
             </svg>
-            <span class="teaser-diagram__cap">An unlabeled void behind the tatami closet. See the story preview below.</span>
+            <span class="teaser-diagram__cap"><span class="lang-en">An unlabeled void behind the tatami closet. See the story preview below.</span><span class="lang-ja" lang="ja">和室の押入れの裏にある、無記名の区画。意味は一番下の短編紹介で。</span></span>
           </div>
         </div>
 
         <div class="hero__actions">
-          <a class="hero__start" href="#item-01">Start from Entry #01 (260K likes) ↓</a>
-          <span class="hero__hint">18 curated Japanese finds + story preview · One-path scroll</span>
+          <a class="hero__start" href="#item-01"><span class="lang-en">Start from Entry #01 (260K likes) ↓</span><span class="lang-ja" lang="ja">26万いいねの1本目から読む ↓</span></a>
+          <span class="hero__hint"><span class="lang-en">18 curated Japanese finds + story preview · One-path scroll</span><span class="lang-ja" lang="ja">厳選ホラー18件＋短編紹介 · そのまま一本道でスクロール</span></span>
         </div>
       </div>
     </section>
@@ -1710,10 +1813,10 @@
 
         <header class="chapter-head">
           <div class="chapter-head__main">
-            <span class="chapter-head__num">PART 01 / 05 ENTRIES // 16K–260K LIKES</span>
-            <h2 class="chapter-head__title" id="ch1-title">Start Here: Japan's Most Viral Chills</h2>
+            <span class="chapter-head__num"><span class="lang-en">PART 01 / 05 ENTRIES // 16K–260K LIKES</span><span class="lang-ja" lang="ja">PART 01 / 厳選5件 // 1.6万〜26万いいね</span></span>
+            <h2 class="chapter-head__title" id="ch1-title"><span class="lang-en">Start Here: Japan's Most Viral Chills</span><span class="lang-ja" lang="ja">まずここから。日本で万バズした話題の5選</span></h2>
             <p class="chapter-head__tc" lang="zh-Hant">從這裡開始：引爆萬人討論的日本驚悚精選</p>
-            <p class="chapter-head__sub">The short reels and horror manga that stopped tens of thousands of thumbs across Japanese social feeds.</p>
+            <p class="chapter-head__sub"><span class="lang-en">The short reels and horror manga that stopped tens of thousands of thumbs across Japanese social feeds.</span><span class="lang-ja" lang="ja">日本のSNSで数万人の指を止めたショート映像とホラー漫画から。</span></p>
           </div>
           <span class="chapter-head__vertical" aria-hidden="true" lang="ja">壱・万響</span>
         </header>
@@ -1724,19 +1827,19 @@
             <div class="card__top">
               <div class="card__left">
                 <span class="card__index">01</span>
-                <span class="card__likes">260K likes</span>
+                <span class="card__likes"><span class="lang-en">260K likes</span><span class="lang-ja" lang="ja">26万いいね</span></span>
               </div>
               <div class="card__right">
-                <span class="card__kind">Instagram Reel</span>
+                <span class="card__kind"><span class="lang-en">Instagram Reel</span><span class="lang-ja" lang="ja">Instagram 映像</span></span>
                 <span class="card__kanji" aria-hidden="true" lang="ja">影</span>
               </div>
             </div>
-            <h3 class="card__hook">Your own living room at night—where the empty dark is the scariest thing in the frame.</h3>
-            <p class="card__summary">A short horror clip drifting quietly from an ordinary living room into a dimly lit kitchen after dark. The highest-engagement find in our entire archive.</p>
-            <p class="card__note">No monologue, no cheap theatrics—just the familiar hush of an unlit home turned quietly hostile.</p>
+            <h3 class="card__hook"><span class="lang-en">Your own living room at night—where the empty dark is the scariest thing in the frame.</span><span class="lang-ja" lang="ja">夜の自宅リビング。何もないはずの暗がりが、いちばん怖い。</span></h3>
+            <p class="card__summary"><span class="lang-en">A short horror clip drifting quietly from an ordinary living room into a dimly lit kitchen after dark. The highest-engagement find in our entire archive.</span><span class="lang-ja" lang="ja">夜の住宅内をリビングからキッチンへと映すショートホラー映像。第1回収集で最多の反響。</span></p>
+            <p class="card__note"><span class="lang-en">No monologue, no cheap theatrics—just the familiar hush of an unlit home turned quietly hostile.</span><span class="lang-ja" lang="ja">言葉も派手な演出もなく、見慣れた生活空間の薄暗さだけで緊張感を作る構成が強い。</span></p>
             <div class="card__foot">
               <span class="card__author">@sofyank96</span>
-              <a class="card__source" href="https://www.instagram.com/reel/DQtxI7okizS/" target="_blank" rel="noopener noreferrer">View on Instagram ↗</a>
+              <a class="card__source" href="https://www.instagram.com/reel/DQtxI7okizS/" target="_blank" rel="noopener noreferrer"><span class="lang-en">View on Instagram ↗</span><span class="lang-ja" lang="ja">Instagramで見る ↗</span></a>
             </div>
           </article>
 
@@ -1745,19 +1848,19 @@
             <div class="card__top">
               <div class="card__left">
                 <span class="card__index">02</span>
-                <span class="card__likes">110K likes</span>
+                <span class="card__likes"><span class="lang-en">110K likes</span><span class="lang-ja" lang="ja">11万いいね</span></span>
               </div>
               <div class="card__right">
-                <span class="card__kind">Instagram Reel</span>
+                <span class="card__kind"><span class="lang-en">Instagram Reel</span><span class="lang-ja" lang="ja">Instagram 映像</span></span>
                 <span class="card__kanji" aria-hidden="true" lang="ja">肖</span>
               </div>
             </div>
-            <h3 class="card__hook">Forced to stare at a still portrait that should never move.</h3>
-            <p class="card__summary">A slow, relentless zoom toward a framed portrait resting on a quiet shelf—stripped down to a single unbroken gaze.</p>
-            <p class="card__note">The dread isn't in what happens; it's the certainty that the face will shift the exact split second you blink.</p>
+            <h3 class="card__hook"><span class="lang-en">Forced to stare at a still portrait that should never move.</span><span class="lang-ja" lang="ja">動かないはずの肖像画を、ただ見つめさせられる。</span></h3>
+            <p class="card__summary"><span class="lang-en">A slow, relentless zoom toward a framed portrait resting on a quiet shelf—stripped down to a single unbroken gaze.</span><span class="lang-ja" lang="ja">棚に置かれた肖像画へと静かにクローズアップしていくショートホラーリール。</span></p>
+            <p class="card__note"><span class="lang-en">The dread isn't in what happens; it's the certainty that the face will shift the exact split second you blink.</span><span class="lang-ja" lang="ja">静止画にじわじわ寄るだけの構図なのに、まばたきした瞬間に変わりそうな不穏さがある。</span></p>
             <div class="card__foot">
               <span class="card__author">@yamachan_sekai777</span>
-              <a class="card__source" href="https://www.instagram.com/reel/DT9ppkSEcvf/" target="_blank" rel="noopener noreferrer">View on Instagram ↗</a>
+              <a class="card__source" href="https://www.instagram.com/reel/DT9ppkSEcvf/" target="_blank" rel="noopener noreferrer"><span class="lang-en">View on Instagram ↗</span><span class="lang-ja" lang="ja">Instagramで見る ↗</span></a>
             </div>
           </article>
 
@@ -1766,19 +1869,19 @@
             <div class="card__top">
               <div class="card__left">
                 <span class="card__index">03</span>
-                <span class="card__likes">45K likes</span>
+                <span class="card__likes"><span class="lang-en">45K likes</span><span class="lang-ja" lang="ja">4.5万いいね</span></span>
               </div>
               <div class="card__right">
-                <span class="card__kind">Instagram Reel</span>
+                <span class="card__kind"><span class="lang-en">Instagram Reel</span><span class="lang-ja" lang="ja">Instagram 映像</span></span>
                 <span class="card__kanji" aria-hidden="true" lang="ja">監</span>
               </div>
             </div>
-            <h3 class="card__hook">Nine split screens—and no way to know which pane to watch.</h3>
-            <p class="card__summary">A 3×3 compilation reel playing nine unsettling clips simultaneously, dividing your attention until something slips past the corner of your eye.</p>
-            <p class="card__note">It recreates the cold, lonely helplessness of watching a late-night security monitor by yourself.</p>
+            <h3 class="card__hook"><span class="lang-en">Nine split screens—and no way to know which pane to watch.</span><span class="lang-ja" lang="ja">9分割の画面。どこを見ていればいいのか分からない。</span></h3>
+            <p class="card__summary"><span class="lang-en">A 3×3 compilation reel playing nine unsettling clips simultaneously, dividing your attention until something slips past the corner of your eye.</span><span class="lang-ja" lang="ja">画面を9分割し、複数の不気味な映像を並べて見せるコンピレーション形式のリール。</span></p>
+            <p class="card__note"><span class="lang-en">It recreates the cold, lonely helplessness of watching a late-night security monitor by yourself.</span><span class="lang-ja" lang="ja">防犯カメラの監視モニターを一人で覗いているような、冷たく乾いた視線が効いている。</span></p>
             <div class="card__foot">
               <span class="card__author">@yamachan_sekai777</span>
-              <a class="card__source" href="https://www.instagram.com/reel/DTBu4vWE7-m/" target="_blank" rel="noopener noreferrer">View on Instagram ↗</a>
+              <a class="card__source" href="https://www.instagram.com/reel/DTBu4vWE7-m/" target="_blank" rel="noopener noreferrer"><span class="lang-en">View on Instagram ↗</span><span class="lang-ja" lang="ja">Instagramで見る ↗</span></a>
             </div>
           </article>
 
@@ -1787,20 +1890,20 @@
             <div class="card__top">
               <div class="card__left">
                 <span class="card__index">04</span>
-                <span class="card__likes">29K likes</span>
+                <span class="card__likes"><span class="lang-en">29K likes</span><span class="lang-ja" lang="ja">2.9万いいね</span></span>
               </div>
               <div class="card__right">
-                <span class="card__kind">Instagram Manga</span>
+                <span class="card__kind"><span class="lang-en">Instagram Manga</span><span class="lang-ja" lang="ja">Instagram 漫画</span></span>
                 <span class="card__kanji" aria-hidden="true" lang="ja">人</span>
               </div>
             </div>
-            <h3 class="card__hook">A popular teacher's favorite joke—"Nagasu zo"—turns sickening after his arrest hits the news.</h3>
-            <p class="card__summary">From the viral series "Slightly Scary Stories #300": a carousel manga recounting how a beloved junior-high teacher's catchphrase retroactively flips meaning when he is arrested for secret filming.</p>
-            <p class="card__note">Not a single ghost appears—only the icy shock of a warm childhood memory rewriting itself overnight.</p>
-            <p class="card__context"><strong>Cultural Note:</strong> In Japan, real-life human horror is its own huge genre called <em>hitokowa</em> (ヒトコワ, "scary people"). The verb <em>nagasu</em> can casually mean "let it go / flush it," or sinisterly mean "leak it online."</p>
+            <h3 class="card__hook"><span class="lang-en">A popular teacher's favorite joke—"Nagasu zo"—turns sickening after his arrest hits the news.</span><span class="lang-ja" lang="ja">人気教師の口癖「流すぞ」の意味が、逮捕ニュースで反転した。</span></h3>
+            <p class="card__summary"><span class="lang-en">From the viral series "Slightly Scary Stories #300": a carousel manga recounting how a beloved junior-high teacher's catchphrase retroactively flips meaning when he is arrested for secret filming.</span><span class="lang-ja" lang="ja">「ちょっと怖い話 #300」。中学の人気教師の口癖が、のちの盗撮逮捕の報道によって別の意味に変わるカルーセル漫画。</span></p>
+            <p class="card__note"><span class="lang-en">Not a single ghost appears—only the icy shock of a warm childhood memory rewriting itself overnight.</span><span class="lang-ja" lang="ja">霊ではなく記憶の塗り替えでゾッとさせる、日常のズレ型の傑作。</span></p>
+            <p class="card__context"><span class="lang-en"><strong>Cultural Note:</strong> In Japan, real-life human horror is its own huge genre called <em>hitokowa</em> (ヒトコワ, "scary people"). The verb <em>nagasu</em> can casually mean "let it go / flush it," or sinisterly mean "leak it online."</span><span class="lang-ja" lang="ja"><strong>文化補足：</strong>実在の人間の怖さを描く「ヒトコワ」は日本で大きな人気を持つジャンル。「流す」という言葉には、軽く受け流す意味と、映像などを外部へ流出させる意味の両方が重なる。</span></p>
             <div class="card__foot">
               <span class="card__author">@siroyagishugo</span>
-              <a class="card__source" href="https://www.instagram.com/p/DLmYvYgTWKV/" target="_blank" rel="noopener noreferrer">View on Instagram ↗</a>
+              <a class="card__source" href="https://www.instagram.com/p/DLmYvYgTWKV/" target="_blank" rel="noopener noreferrer"><span class="lang-en">View on Instagram ↗</span><span class="lang-ja" lang="ja">Instagramで見る ↗</span></a>
             </div>
           </article>
 
@@ -1809,20 +1912,20 @@
             <div class="card__top">
               <div class="card__left">
                 <span class="card__index">05</span>
-                <span class="card__likes">16K likes</span>
+                <span class="card__likes"><span class="lang-en">16K likes</span><span class="lang-ja" lang="ja">1.6万いいね</span></span>
               </div>
               <div class="card__right">
-                <span class="card__kind">Instagram Manga</span>
+                <span class="card__kind"><span class="lang-en">Instagram Manga</span><span class="lang-ja" lang="ja">Instagram 漫画</span></span>
                 <span class="card__kanji" aria-hidden="true" lang="ja">扉</span>
               </div>
             </div>
-            <h3 class="card__hook">After a death in the family, the front-door chime starts ringing past midnight.</h3>
-            <p class="card__summary">Part 2 of "Follower's Chilling Story: The Midnight Chime"—a swipe-through manga adapting a reader's account of unexplained late-night rings at the entrance after losing a relative.</p>
-            <p class="card__note">Every ordinary chime makes your thumb hesitate before swiping to the next panel.</p>
-            <p class="card__context"><strong>Cultural Note:</strong> Japanese homes separate outside and inside at the <em>genkan</em> (玄関) entryway, and traditional mourning folklore holds that a departed spirit lingers near familiar places for 49 days (<em>shijūkunichi</em>).</p>
+            <h3 class="card__hook"><span class="lang-en">After a death in the family, the front-door chime starts ringing past midnight.</span><span class="lang-ja" lang="ja">深夜に鳴り続ける玄関チャイム。開けてはいけない扉の向こう側。</span></h3>
+            <p class="card__summary"><span class="lang-en">Part 2 of "Follower's Chilling Story: The Midnight Chime"—a swipe-through manga adapting a reader's account of unexplained late-night rings at the entrance after losing a relative.</span><span class="lang-ja" lang="ja">「フォロワーのゾッとする話〜真夜中のチャイム〜」後編。身内の不幸のあと、深夜に玄関のチャイムが鳴るようになった体験談を描くカルーセル漫画。</span></p>
+            <p class="card__note"><span class="lang-en">Every ordinary chime makes your thumb hesitate before swiping to the next panel.</span><span class="lang-ja" lang="ja">見慣れた玄関のチャイムという身近な音から不穏さが立ち上がり、画面をスワイプする指が自然と重くなる。</span></p>
+            <p class="card__context"><span class="lang-en"><strong>Cultural Note:</strong> Japanese homes separate outside and inside at the <em>genkan</em> (玄関) entryway, and traditional mourning folklore holds that a departed spirit lingers near familiar places for 49 days (<em>shijūkunichi</em>).</span><span class="lang-ja" lang="ja"><strong>文化補足：</strong>日本の住宅では「玄関」が外と内を隔てる境界であり、故人の魂は四十九日のあいだ身近な場所にとどまるという言い伝えがある。</span></p>
             <div class="card__foot">
               <span class="card__author">@shibatamaa</span>
-              <a class="card__source" href="https://www.instagram.com/p/DXRW-zqkpn3/" target="_blank" rel="noopener noreferrer">View on Instagram ↗</a>
+              <a class="card__source" href="https://www.instagram.com/p/DXRW-zqkpn3/" target="_blank" rel="noopener noreferrer"><span class="lang-en">View on Instagram ↗</span><span class="lang-ja" lang="ja">Instagramで見る ↗</span></a>
             </div>
           </article>
         </div>
@@ -1869,10 +1972,10 @@
 
         <header class="chapter-head">
           <div class="chapter-head__main">
-            <span class="chapter-head__num">PART 02 / 08 ENTRIES // 1.1K–8.1K LIKES</span>
-            <h2 class="chapter-head__title" id="ch2-title">Slow-Burn Dread in Everyday Japan</h2>
+            <span class="chapter-head__num"><span class="lang-en">PART 02 / 08 ENTRIES // 1.1K–8.1K LIKES</span><span class="lang-ja" lang="ja">PART 02 / 話題の8件 // 1,100〜8,100いいね</span></span>
+            <h2 class="chapter-head__title" id="ch2-title"><span class="lang-en">Slow-Burn Dread in Everyday Japan</span><span class="lang-ja" lang="ja">日本の日常に滲み出す、じわじわ効く8選</span></h2>
             <p class="chapter-head__tc" lang="zh-Hant">滲入日常的詭異：從心靈照片、寺院道歉到不存在的零樓</p>
-            <p class="chapter-head__sub">Spirit photos dissected by hundreds, an official temple apology, impossible elevator floors, and cult net-<em>kaidan</em>.</p>
+            <p class="chapter-head__sub"><span class="lang-en">Spirit photos dissected by hundreds, an official temple apology, impossible elevator floors, and cult net-<em>kaidan</em>.</span><span class="lang-ja" lang="ja">何百人もの検証が殺到した心霊写真、寺院の公式謝罪、あり得ないエレベーターの階数表示、人気のネット怪談まで。</span></p>
           </div>
           <span class="chapter-head__vertical" aria-hidden="true" lang="ja">弐・日常</span>
         </header>
@@ -1883,20 +1986,20 @@
             <div class="card__top">
               <div class="card__left">
                 <span class="card__index">06</span>
-                <span class="card__likes card__likes--mid">8.1K likes</span>
+                <span class="card__likes card__likes--mid"><span class="lang-en">8.1K likes</span><span class="lang-ja" lang="ja">8.1Kいいね</span></span>
               </div>
               <div class="card__right">
-                <span class="card__kind">Instagram Reel</span>
+                <span class="card__kind"><span class="lang-en">Instagram Reel</span><span class="lang-ja" lang="ja">Instagram 映像</span></span>
                 <span class="card__kanji" aria-hidden="true" lang="ja">手</span>
               </div>
             </div>
-            <h3 class="card__hook">"The Hand That Beckons to Death"—the unmistakable chill of classic Japanese TV ghost specials.</h3>
-            <p class="card__summary">A short horror reel revisiting a segment titled "The Hand That Beckons to Death" from the Japanese paranormal broadcast series <em>Saikyō Eizō Nonstop 4</em>.</p>
-            <p class="card__note">Even compressed into a vertical mobile clip, the grainy dread of late-night broadcast TV horror hasn't lost its bite.</p>
-            <p class="card__context"><strong>Cultural Note:</strong> Summer in Japan is ghost-story season—networks traditionally air <em>shinrei tokuban</em> (心霊特番), television specials packed with viewer-submitted haunted footage meant to "cool you down" in the August heat.</p>
+            <h3 class="card__hook"><span class="lang-en">"The Hand That Beckons to Death"—the unmistakable chill of classic Japanese TV ghost specials.</span><span class="lang-ja" lang="ja">「死へといざなう手」――往年の心霊特番の空気。</span></h3>
+            <p class="card__summary"><span class="lang-en">A short horror reel revisiting a segment titled "The Hand That Beckons to Death" from the Japanese paranormal broadcast series <em>Saikyō Eizō Nonstop 4</em>.</span><span class="lang-ja" lang="ja">「最恐映像ノンストップ4 死へといざなう手」を紹介するホラー映像リール。</span></p>
+            <p class="card__note"><span class="lang-en">Even compressed into a vertical mobile clip, the grainy dread of late-night broadcast TV horror hasn't lost its bite.</span><span class="lang-ja" lang="ja">テレビの心霊特集が持っていた独特の不気味さは、短尺動画になっても色褪せない。</span></p>
+            <p class="card__context"><span class="lang-en"><strong>Cultural Note:</strong> Summer in Japan is ghost-story season—networks traditionally air <em>shinrei tokuban</em> (心霊特番), television specials packed with viewer-submitted haunted footage meant to "cool you down" in the August heat.</span><span class="lang-ja" lang="ja"><strong>文化補足：</strong>日本の夏は怪談の季節。視聴者投稿の心霊映像を集めて暑さを吹き飛ばす「心霊特番」は、テレビの夏の風物詩として親しまれてきた。</span></p>
             <div class="card__foot">
               <span class="card__author">@minatohorrorlove</span>
-              <a class="card__source" href="https://www.instagram.com/reel/DNfdCCUxwi9/" target="_blank" rel="noopener noreferrer">View on Instagram ↗</a>
+              <a class="card__source" href="https://www.instagram.com/reel/DNfdCCUxwi9/" target="_blank" rel="noopener noreferrer"><span class="lang-en">View on Instagram ↗</span><span class="lang-ja" lang="ja">Instagramで見る ↗</span></a>
             </div>
           </article>
 
@@ -1905,20 +2008,20 @@
             <div class="card__top">
               <div class="card__left">
                 <span class="card__index">07</span>
-                <span class="card__likes card__likes--mid">7,901 likes</span>
+                <span class="card__likes card__likes--mid"><span class="lang-en">7,901 likes</span><span class="lang-ja" lang="ja">7,901いいね</span></span>
               </div>
               <div class="card__right">
-                <span class="card__kind">X Spirit Photo</span>
+                <span class="card__kind"><span class="lang-en">X Spirit Photo</span><span class="lang-ja" lang="ja">X 心霊写真</span></span>
                 <span class="card__kanji" aria-hidden="true" lang="ja">写</span>
               </div>
             </div>
-            <h3 class="card__hook">An ordinary snapshot of a bedroom catches something uninvited—and triggers 800 replies.</h3>
-            <p class="card__summary">A user shares a casual photo taken inside their own room with an inexplicable shape caught in the frame, sparking an intense wave of 800 crowdsourced inspections.</p>
-            <p class="card__note">The lived-in clutter is what makes you keep zooming in: nothing about the room looks staged.</p>
-            <p class="card__context"><strong>Cultural Note:</strong> Japan has a decades-long obsession with <em>shinrei shashin</em> (心霊写真, spirit photography), where ordinary everyday snapshots are scrutinized pixel by pixel for faces or hands that shouldn't be there.</p>
+            <h3 class="card__hook"><span class="lang-en">An ordinary snapshot of a bedroom catches something uninvited—and triggers 800 replies.</span><span class="lang-ja" lang="ja">普通の自室写真に何かが写り込み、返信が800件ついた。</span></h3>
+            <p class="card__summary"><span class="lang-en">A user shares a casual photo taken inside their own room with an inexplicable shape caught in the frame, sparking an intense wave of 800 crowdsourced inspections.</span><span class="lang-ja" lang="ja">自分の部屋を撮った写真に不審な写り込みがあり、800件もの返信・検証が殺到した投稿。</span></p>
+            <p class="card__note"><span class="lang-en">The lived-in clutter is what makes you keep zooming in: nothing about the room looks staged.</span><span class="lang-ja" lang="ja">作り物ではない生活感あふれる部屋だからこそ、見る人の検証が止まらなくなる。</span></p>
+            <p class="card__context"><span class="lang-en"><strong>Cultural Note:</strong> Japan has a decades-long obsession with <em>shinrei shashin</em> (心霊写真, spirit photography), where ordinary everyday snapshots are scrutinized pixel by pixel for faces or hands that shouldn't be there.</span><span class="lang-ja" lang="ja"><strong>文化補足：</strong>何気ない日常写真の中に「いるはずのない顔や手」を探して細部まで検証する「心霊写真」文化は、日本で長く根強い人気を持つ。</span></p>
             <div class="card__foot">
               <span class="card__author">@komai4359</span>
-              <a class="card__source" href="https://x.com/komai4359/status/1999366912866943273" target="_blank" rel="noopener noreferrer">View on X ↗</a>
+              <a class="card__source" href="https://x.com/komai4359/status/1999366912866943273" target="_blank" rel="noopener noreferrer"><span class="lang-en">View on X ↗</span><span class="lang-ja" lang="ja">Xで見る ↗</span></a>
             </div>
           </article>
 
@@ -1927,20 +2030,20 @@
             <div class="card__top">
               <div class="card__left">
                 <span class="card__index">08</span>
-                <span class="card__likes card__likes--mid">5.3K likes</span>
+                <span class="card__likes card__likes--mid"><span class="lang-en">5.3K likes</span><span class="lang-ja" lang="ja">5.3Kいいね</span></span>
               </div>
               <div class="card__right">
-                <span class="card__kind">Instagram Reel</span>
+                <span class="card__kind"><span class="lang-en">Instagram Reel</span><span class="lang-ja" lang="ja">Instagram 映像</span></span>
                 <span class="card__kanji" aria-hidden="true" lang="ja">峠</span>
               </div>
             </div>
-            <h3 class="card__hook">Livestreaming alone on a mountain pass at night—until a viewer sends a screenshot of who was right behind him.</h3>
-            <p class="card__summary">A traveler walking solo across a dark mountain pass during a live broadcast recounts receiving a viewer's screenshot showing a distinct human silhouette trailing behind him.</p>
-            <p class="card__note">His own memory insists he was completely alone; the livestream archive says otherwise.</p>
-            <p class="card__context"><strong>Cultural Note:</strong> Mountain passes (<em>tōge</em>, 峠) are classic boundaries in Japanese folklore—winding, unlit roads far from towns where travelers historically placed small stone guardians to ward off wandering spirits.</p>
+            <h3 class="card__hook"><span class="lang-en">Livestreaming alone on a mountain pass at night—until a viewer sends a screenshot of who was right behind him.</span><span class="lang-ja" lang="ja">一人配信のはずの夜の峠道。視聴者のスクショに、別の誰かが写っていた。</span></h3>
+            <p class="card__summary"><span class="lang-en">A traveler walking solo across a dark mountain pass during a live broadcast recounts receiving a viewer's screenshot showing a distinct human silhouette trailing behind him.</span><span class="lang-ja" lang="ja">徒歩旅の途中で夜の峠を一人で歩いていた配信者へ、視聴者から背後に人影が写り込んだスクリーンショットが届いた出来事を振り返るリール動画。</span></p>
+            <p class="card__note"><span class="lang-en">His own memory insists he was completely alone; the livestream archive says otherwise.</span><span class="lang-ja" lang="ja">「一人だった」という本人の記憶と、リアルタイムの画面に残った記録との食い違いが背筋を冷やす。</span></p>
+            <p class="card__context"><span class="lang-en"><strong>Cultural Note:</strong> Mountain passes (<em>tōge</em>, 峠) are classic boundaries in Japanese folklore—winding, unlit roads far from towns where travelers historically placed small stone guardians to ward off wandering spirits.</span><span class="lang-ja" lang="ja"><strong>文化補足：</strong>人里離れた街灯のない「峠」は、日本の民俗でも古くから異界との境界とされ、旅人が魔除けの石仏などを祀ってきた場所である。</span></p>
             <div class="card__foot">
               <span class="card__author">@abeyo_suke</span>
-              <a class="card__source" href="https://www.instagram.com/reel/DbUzx-hRwX8/" target="_blank" rel="noopener noreferrer">View on Instagram ↗</a>
+              <a class="card__source" href="https://www.instagram.com/reel/DbUzx-hRwX8/" target="_blank" rel="noopener noreferrer"><span class="lang-en">View on Instagram ↗</span><span class="lang-ja" lang="ja">Instagramで見る ↗</span></a>
             </div>
           </article>
 
@@ -1949,20 +2052,20 @@
             <div class="card__top">
               <div class="card__left">
                 <span class="card__index">09</span>
-                <span class="card__likes card__likes--mid">4,785 likes</span>
+                <span class="card__likes card__likes--mid"><span class="lang-en">4,785 likes</span><span class="lang-ja" lang="ja">4,785いいね</span></span>
               </div>
               <div class="card__right">
-                <span class="card__kind">X Official Post</span>
+                <span class="card__kind"><span class="lang-en">X Official Post</span><span class="lang-ja" lang="ja">X 公式ポスト</span></span>
                 <span class="card__kanji" aria-hidden="true" lang="ja">寺</span>
               </div>
             </div>
-            <h3 class="card__hook">A Buddhist temple's official account issues a polite public apology—over a human shadow in a restroom photo.</h3>
-            <p class="card__summary">An official statement posted by Tsukinowa-dera Temple addressing and apologizing for an alarming human-like figure captured in a photo of the worshippers' restroom.</p>
-            <p class="card__note">Nothing makes the uncanny feel more real than formal, ultra-polite Japanese institutional language trying to explain it.</p>
-            <p class="card__context"><strong>Cultural Note:</strong> Many historic Japanese Buddhist temples run earnest, everyday official X accounts for visitors—making a deadpan public apology about a "human shadow" uniquely surreal.</p>
+            <h3 class="card__hook"><span class="lang-en">A Buddhist temple's official account issues a polite public apology—over a human shadow in a restroom photo.</span><span class="lang-ja" lang="ja">お寺の公式アカウントが、トイレ写真の「人影」に謝罪した。</span></h3>
+            <p class="card__summary"><span class="lang-en">An official statement posted by Tsukinowa-dera Temple addressing and apologizing for an alarming human-like figure captured in a photo of the worshippers' restroom.</span><span class="lang-ja" lang="ja">月輪寺公式による、参拝者用トイレの写真に写った人影についての謝罪・注意喚起ポスト。</span></p>
+            <p class="card__note"><span class="lang-en">Nothing makes the uncanny feel more real than formal, ultra-polite Japanese institutional language trying to explain it.</span><span class="lang-ja" lang="ja">寺院の公式アナウンスという現実の文脈が重なることで、かえって異様さが際立つ。</span></p>
+            <p class="card__context"><span class="lang-en"><strong>Cultural Note:</strong> Many historic Japanese Buddhist temples run earnest, everyday official X accounts for visitors—making a deadpan public apology about a "human shadow" uniquely surreal.</span><span class="lang-ja" lang="ja"><strong>文化補足：</strong>日本では歴史ある寺院が参拝者向けに実直な公式Xアカウントを運営していることも多く、「人影」への丁寧な公式謝罪という組み合わせが独特の現実味を生んでいる。</span></p>
             <div class="card__foot">
               <span class="card__author">@tukinowadera</span>
-              <a class="card__source" href="https://x.com/tukinowadera/status/2078091413640876414" target="_blank" rel="noopener noreferrer">View on X ↗</a>
+              <a class="card__source" href="https://x.com/tukinowadera/status/2078091413640876414" target="_blank" rel="noopener noreferrer"><span class="lang-en">View on X ↗</span><span class="lang-ja" lang="ja">Xで見る ↗</span></a>
             </div>
           </article>
 
@@ -1971,20 +2074,20 @@
             <div class="card__top">
               <div class="card__left">
                 <span class="card__index">10</span>
-                <span class="card__likes card__likes--mid">2.7K likes</span>
+                <span class="card__likes card__likes--mid"><span class="lang-en">2.7K likes</span><span class="lang-ja" lang="ja">2.7Kいいね</span></span>
               </div>
               <div class="card__right">
-                <span class="card__kind">Instagram Kaidan</span>
+                <span class="card__kind"><span class="lang-en">Instagram Kaidan</span><span class="lang-ja" lang="ja">Instagram 語り</span></span>
                 <span class="card__kanji" aria-hidden="true" lang="ja">階</span>
               </div>
             </div>
-            <h3 class="card__hook">An impossible "Floor 0," an old woman who refuses to board—and an elevator that works fine days later.</h3>
-            <p class="card__summary">A delivery worker recalls an aging apartment building where the lift stopped at every floor, flashed a nonexistent "0F," and opened onto a silent elderly woman who simply stared—only to behave normally on his next visit.</p>
-            <p class="card__note">The chill lingers because normalcy snaps right back into place, leaving no proof the glitch ever happened.</p>
-            <p class="card__context"><strong>Cultural Note:</strong> Unlike Europe, Japan always labels the ground floor <strong>1F</strong> (with basements marked B1)—so a "0" display inside an aging concrete <em>manshon</em> apartment block is immediately impossible.</p>
+            <h3 class="card__hook"><span class="lang-en">An impossible "Floor 0," an old woman who refuses to board—and an elevator that works fine days later.</span><span class="lang-ja" lang="ja">存在しない「0階」の表示。乗らずに見つめる老婆と、あとで正常に戻ったエレベーター。</span></h3>
+            <p class="card__summary"><span class="lang-en">A delivery worker recalls an aging apartment building where the lift stopped at every floor, flashed a nonexistent "0F," and opened onto a silent elderly woman who simply stared—only to behave normally on his next visit.</span><span class="lang-ja" lang="ja">配達先の古いマンションでエレベーターが1階ずつ止まり、ないはずの0階表示や乗ってこない老婆に遭遇したものの、後日訪れると普通に動いていたという体験談リール。</span></p>
+            <p class="card__note"><span class="lang-en">The chill lingers because normalcy snaps right back into place, leaving no proof the glitch ever happened.</span><span class="lang-ja" lang="ja">あり得ない階数表示と、あとから確認すると何事もなかったように正常へ戻る落差がじわじわ効いてくる。</span></p>
+            <p class="card__context"><span class="lang-en"><strong>Cultural Note:</strong> Unlike Europe, Japan always labels the ground floor <strong>1F</strong> (with basements marked B1)—so a "0" display inside an aging concrete <em>manshon</em> apartment block is immediately impossible.</span><span class="lang-ja" lang="ja"><strong>文化補足：</strong>欧州などと異なり、日本では地上階を<strong>1階</strong>、地下をB1と表記するため、古いマンションのエレベーターに「0階」が表示されることは本来あり得ない。</span></p>
             <div class="card__foot">
               <span class="card__author">@abeyo_suke</span>
-              <a class="card__source" href="https://www.instagram.com/reel/DbhFgQYhDVQ/" target="_blank" rel="noopener noreferrer">View on Instagram ↗</a>
+              <a class="card__source" href="https://www.instagram.com/reel/DbhFgQYhDVQ/" target="_blank" rel="noopener noreferrer"><span class="lang-en">View on Instagram ↗</span><span class="lang-ja" lang="ja">Instagramで見る ↗</span></a>
             </div>
           </article>
 
@@ -1993,20 +2096,20 @@
             <div class="card__top">
               <div class="card__left">
                 <span class="card__index">11</span>
-                <span class="card__likes card__likes--mid">2.4K likes</span>
+                <span class="card__likes card__likes--mid"><span class="lang-en">2.4K likes</span><span class="lang-ja" lang="ja">2.4Kいいね</span></span>
               </div>
               <div class="card__right">
-                <span class="card__kind">Threads Account</span>
+                <span class="card__kind"><span class="lang-en">Threads Account</span><span class="lang-ja" lang="ja">Threads 体験談</span></span>
                 <span class="card__kanji" aria-hidden="true" lang="ja">昼</span>
               </div>
             </div>
-            <h3 class="card__hook">In a bright daytime supermarket, a stranger grabs her arm claiming she's his wife—and even the staff hesitate.</h3>
-            <p class="card__summary">A firsthand Threads account of shopping on a weekend when a total stranger approached, seized the narrator's arm as if she were his wife, and calmly insisted to store employees that they were family.</p>
-            <p class="card__note">Fluorescent daylight and a crowd offer zero safety when a calm, confident lie makes bystanders doubt who to believe.</p>
-            <p class="card__context"><strong>Cultural Note:</strong> Another chilling facet of Japanese <em>hitokowa</em>: in a polite, conflict-averse society, an attacker who stays eerily composed can paralyze bystanders from intervening.</p>
+            <h3 class="card__hook"><span class="lang-en">In a bright daytime supermarket, a stranger grabs her arm claiming she's his wife—and even the staff hesitate.</span><span class="lang-ja" lang="ja">白昼のスーパーで見知らぬ男に妻扱いされ、店員の前でさえ周囲が迷った。</span></h3>
+            <p class="card__summary"><span class="lang-en">A firsthand Threads account of shopping on a weekend when a total stranger approached, seized the narrator's arm as if she were his wife, and calmly insisted to store employees that they were family.</span><span class="lang-ja" lang="ja">休日のスーパーで買い物をしていた際、見知らぬ男性から妻であるかのように話しかけられ、腕を掴まれたうえ店員に対しても身内だと主張されたというThreadsの体験談。</span></p>
+            <p class="card__note"><span class="lang-en">Fluorescent daylight and a crowd offer zero safety when a calm, confident lie makes bystanders doubt who to believe.</span><span class="lang-ja" lang="ja">明るい店内で助けを求めても、落ち着いた口調で関係を言い張られると第三者が判断に迷う構図が生々しい。</span></p>
+            <p class="card__context"><span class="lang-en"><strong>Cultural Note:</strong> Another chilling facet of Japanese <em>hitokowa</em>: in a polite, conflict-averse society, an attacker who stays eerily composed can paralyze bystanders from intervening.</span><span class="lang-ja" lang="ja"><strong>文化補足：</strong>「ヒトコワ」のもう一つの怖さ。争いを避ける傾向が強い環境では、加害者が不気味なほど落ち着いた態度をとるだけで、周囲の介入が止まってしまうことがある。</span></p>
             <div class="card__foot">
               <span class="card__author">@kaikowa.581</span>
-              <a class="card__source" href="https://www.threads.com/@kaikowa.581/post/Dfywriwk4cn" target="_blank" rel="noopener noreferrer">View on Threads ↗</a>
+              <a class="card__source" href="https://www.threads.com/@kaikowa.581/post/Dfywriwk4cn" target="_blank" rel="noopener noreferrer"><span class="lang-en">View on Threads ↗</span><span class="lang-ja" lang="ja">Threadsで見る ↗</span></a>
             </div>
           </article>
 
@@ -2015,20 +2118,20 @@
             <div class="card__top">
               <div class="card__left">
                 <span class="card__index">12</span>
-                <span class="card__likes card__likes--mid">1,488 likes</span>
+                <span class="card__likes card__likes--mid"><span class="lang-en">1,488 likes</span><span class="lang-ja" lang="ja">1,488いいね</span></span>
               </div>
               <div class="card__right">
-                <span class="card__kind">X Manga</span>
+                <span class="card__kind"><span class="lang-en">X Manga</span><span class="lang-ja" lang="ja">X 漫画</span></span>
                 <span class="card__kanji" aria-hidden="true" lang="ja">禍</span>
               </div>
             </div>
-            <h3 class="card__hook">The chilling opening of "Kazoku no Ie," drawn from Japan's cult net-kaidan broadcast <em>Magabanashi</em>.</h3>
-            <p class="card__summary">A fan-drawn manga adaptation capturing the deeply unsettling opening sequence of the renowned episode "Kazoku no Ie" ("The Family's House") from the internet ghost-story stream <em>Magabanashi</em>.</p>
-            <p class="card__note">Translating an oral ghost story into stark black-and-white panels drops the temperature from the very first frame.</p>
-            <p class="card__context"><strong>Cultural Note:</strong> <em>Magabanashi</em> (禍話) is a beloved Japanese late-night TwitCasting ghost-story radio show famous for encouraging listeners to freely rewrite and illustrate its tales across the web.</p>
+            <h3 class="card__hook"><span class="lang-en">The chilling opening of "Kazoku no Ie," drawn from Japan's cult net-kaidan broadcast <em>Magabanashi</em>.</span><span class="lang-ja" lang="ja">ネット怪談『禍話』の「かぞくの家」、その不穏な冒頭。</span></h3>
+            <p class="card__summary"><span class="lang-en">A fan-drawn manga adaptation capturing the deeply unsettling opening sequence of the renowned episode "Kazoku no Ie" ("The Family's House") from the internet ghost-story stream <em>Magabanashi</em>.</span><span class="lang-ja" lang="ja">ネット怪談『禍話』のエピソード『かぞくの家』を漫画としてリライトした冒頭パート。</span></p>
+            <p class="card__note"><span class="lang-en">Translating an oral ghost story into stark black-and-white panels drops the temperature from the very first frame.</span><span class="lang-ja" lang="ja">語りの名作怪談を絵に起こすことで、一コマ目から冷たい空気へ引きずり込まれる。</span></p>
+            <p class="card__context"><span class="lang-en"><strong>Cultural Note:</strong> <em>Magabanashi</em> (禍話) is a beloved Japanese late-night TwitCasting ghost-story radio show famous for encouraging listeners to freely rewrite and illustrate its tales across the web.</span><span class="lang-ja" lang="ja"><strong>文化補足：</strong>『禍話』はツイキャスで配信されている人気の深夜怪談ラジオ。リスナーによる文字起こしやリライト・漫画化が歓迎されていることでも知られる。</span></p>
             <div class="card__foot">
               <span class="card__author">@kowainotsukko</span>
-              <a class="card__source" href="https://x.com/kowainotsukko/status/1781318184198631921" target="_blank" rel="noopener noreferrer">View on X ↗</a>
+              <a class="card__source" href="https://x.com/kowainotsukko/status/1781318184198631921" target="_blank" rel="noopener noreferrer"><span class="lang-en">View on X ↗</span><span class="lang-ja" lang="ja">Xで見る ↗</span></a>
             </div>
           </article>
 
@@ -2037,20 +2140,20 @@
             <div class="card__top">
               <div class="card__left">
                 <span class="card__index">13</span>
-                <span class="card__likes card__likes--mid">1.1K likes</span>
+                <span class="card__likes card__likes--mid"><span class="lang-en">1.1K likes</span><span class="lang-ja" lang="ja">1.1Kいいね</span></span>
               </div>
               <div class="card__right">
-                <span class="card__kind">Instagram Reel</span>
+                <span class="card__kind"><span class="lang-en">Instagram Reel</span><span class="lang-ja" lang="ja">Instagram 映像</span></span>
                 <span class="card__kanji" aria-hidden="true" lang="ja">隧</span>
               </div>
             </div>
-            <h3 class="card__hook">A mountain road at night. Standing just before the mouth of the tunnel is a lone woman.</h3>
-            <p class="card__summary">A brief nighttime horror reel catching the lone silhouette of a woman motionless outside the entrance of a mountain-pass tunnel.</p>
-            <p class="card__note">Headlights cutting across an old tunnel mouth is the primal image of modern Japanese horror—no explanation needed.</p>
-            <p class="card__context"><strong>Cultural Note:</strong> Abandoned or aging mountain tunnels (<em>kyū-tonneru</em>, 旧トンネル) are among Japan's most notorious urban-legend haunts, treated as modern portals between the living world and the dead.</p>
+            <h3 class="card__hook"><span class="lang-en">A mountain road at night. Standing just before the mouth of the tunnel is a lone woman.</span><span class="lang-ja" lang="ja">夜の峠道、トンネルの手前に女性が立っていた。</span></h3>
+            <p class="card__summary"><span class="lang-en">A brief nighttime horror reel catching the lone silhouette of a woman motionless outside the entrance of a mountain-pass tunnel.</span><span class="lang-ja" lang="ja">夜の峠道、トンネルの入り口前に立つ女性の姿を映したホラー映像リール。</span></p>
+            <p class="card__note"><span class="lang-en">Headlights cutting across an old tunnel mouth is the primal image of modern Japanese horror—no explanation needed.</span><span class="lang-ja" lang="ja">ヘッドライトの先、トンネルの口という日本の怪談の原風景はやはり理屈抜きに怖い。</span></p>
+            <p class="card__context"><span class="lang-en"><strong>Cultural Note:</strong> Abandoned or aging mountain tunnels (<em>kyū-tonneru</em>, 旧トンネル) are among Japan's most notorious urban-legend haunts, treated as modern portals between the living world and the dead.</span><span class="lang-ja" lang="ja"><strong>文化補足：</strong>山あいの旧トンネルは日本の心霊スポットの定番であり、現代における生と死の境界として数多くの都市伝説が語られてきた。</span></p>
             <div class="card__foot">
               <span class="card__author">@occultravel666</span>
-              <a class="card__source" href="https://www.instagram.com/reel/DUw9cpLCv2e/" target="_blank" rel="noopener noreferrer">View on Instagram ↗</a>
+              <a class="card__source" href="https://www.instagram.com/reel/DUw9cpLCv2e/" target="_blank" rel="noopener noreferrer"><span class="lang-en">View on Instagram ↗</span><span class="lang-ja" lang="ja">Instagramで見る ↗</span></a>
             </div>
           </article>
         </div>
@@ -2087,10 +2190,10 @@
 
         <header class="chapter-head">
           <div class="chapter-head__main">
-            <span class="chapter-head__num">PART 03 / 05 ENTRIES // 29–840 LIKES</span>
-            <h2 class="chapter-head__title" id="ch3-title">Quiet Posts Only a Few Dozen People Saw</h2>
+            <span class="chapter-head__num"><span class="lang-en">PART 03 / 05 ENTRIES // 29–840 LIKES</span><span class="lang-ja" lang="ja">PART 03 / 静かな5件 // 29〜840いいね</span></span>
+            <h2 class="chapter-head__title" id="ch3-title"><span class="lang-en">Quiet Posts Only a Few Dozen People Saw</span><span class="lang-ja" lang="ja">いいねは少ないのに、なぜか忘れられない5選</span></h2>
             <p class="chapter-head__tc" lang="zh-Hant">寂靜而逼近的怪談：讚數極少、卻真實得令人難以忘懷</p>
-            <p class="chapter-head__sub">Unpolished, small-reach posts often feel uncomfortably close—like someone whispering from the next stall or the seat beside you.</p>
+            <p class="chapter-head__sub"><span class="lang-en">Unpolished, small-reach posts often feel uncomfortably close—like someone whispering from the next stall or the seat beside you.</span><span class="lang-ja" lang="ja">飾りのない小規模な投稿ほど、隣の個室やすぐ脇の座席から囁かれるように妙にリアルで近くにいる気がする。</span></p>
           </div>
           <span class="chapter-head__vertical" aria-hidden="true" lang="ja">参・深淵</span>
         </header>
@@ -2101,19 +2204,19 @@
             <div class="card__top">
               <div class="card__left">
                 <span class="card__index">14</span>
-                <span class="card__likes card__likes--quiet">840 likes</span>
+                <span class="card__likes card__likes--quiet"><span class="lang-en">840 likes</span><span class="lang-ja" lang="ja">840いいね</span></span>
               </div>
               <div class="card__right">
-                <span class="card__kind">Threads Account</span>
+                <span class="card__kind"><span class="lang-en">Threads Account</span><span class="lang-ja" lang="ja">Threads 体験談</span></span>
                 <span class="card__kanji" aria-hidden="true" lang="ja">今</span>
               </div>
             </div>
-            <h3 class="card__hook">"This happened today": stepping into the restroom before work, and hearing someone enter the stall beside you.</h3>
-            <p class="card__summary">A short Threads post recounting a disturbing encounter inside a restroom just before a workday shift, triggered when someone slipped into the neighboring stall.</p>
-            <p class="card__note">Not an old legend from childhood—the timestamp "today" and the tight walls of a stall make it painfully immediate.</p>
+            <h3 class="card__hook"><span class="lang-en">"This happened today": stepping into the restroom before work, and hearing someone enter the stall beside you.</span><span class="lang-ja" lang="ja">「今日あった」仕事前のトイレ。隣の個室に誰か入ってきて……。</span></h3>
+            <p class="card__summary"><span class="lang-en">A short Threads post recounting a disturbing encounter inside a restroom just before a workday shift, triggered when someone slipped into the neighboring stall.</span><span class="lang-ja" lang="ja">仕事前に立ち寄ったトイレで、隣の個室に誰かが入ってきた出来事を綴った投稿。</span></p>
+            <p class="card__note"><span class="lang-en">Not an old legend from childhood—the timestamp "today" and the tight walls of a stall make it painfully immediate.</span><span class="lang-ja" lang="ja">「昔話」ではなく「今日あった」という時間軸と、トイレの密室感が生々しい。</span></p>
             <div class="card__foot">
               <span class="card__author">@seiyaranse</span>
-              <a class="card__source" href="https://www.threads.com/@seiyaranse/post/DgNDmNWEpD1" target="_blank" rel="noopener noreferrer">View on Threads ↗</a>
+              <a class="card__source" href="https://www.threads.com/@seiyaranse/post/DgNDmNWEpD1" target="_blank" rel="noopener noreferrer"><span class="lang-en">View on Threads ↗</span><span class="lang-ja" lang="ja">Threadsで見る ↗</span></a>
             </div>
           </article>
 
@@ -2122,20 +2225,20 @@
             <div class="card__top">
               <div class="card__left">
                 <span class="card__index">15</span>
-                <span class="card__likes card__likes--quiet">360 likes</span>
+                <span class="card__likes card__likes--quiet"><span class="lang-en">360 likes</span><span class="lang-ja" lang="ja">360いいね</span></span>
               </div>
               <div class="card__right">
-                <span class="card__kind">Instagram Reel</span>
+                <span class="card__kind"><span class="lang-en">Instagram Reel</span><span class="lang-ja" lang="ja">Instagram 映像</span></span>
                 <span class="card__kanji" aria-hidden="true" lang="ja">駅</span>
               </div>
             </div>
-            <h3 class="card__hook">An unmanned rural train station after dark, humming under cold fluorescent tubes.</h3>
-            <p class="card__summary">An atmospheric horror reel that simply lingers on a deserted countryside station at night, letting the stillness and pale lighting do the work.</p>
-            <p class="card__note">Nothing appears to happen—and yet the emptiness feels thick enough to breathe back at you.</p>
-            <p class="card__context"><strong>Cultural Note:</strong> Scattered across rural Japan are hundreds of <em>mujin-eki</em> (無人駅)—tiny unstaffed stations with a single platform, a vending machine, and pitch-black fields beyond the light.</p>
+            <h3 class="card__hook"><span class="lang-en">An unmanned rural train station after dark, humming under cold fluorescent tubes.</span><span class="lang-ja" lang="ja">田舎の無人駅、夜の蛍光灯の下。</span></h3>
+            <p class="card__summary"><span class="lang-en">An atmospheric horror reel that simply lingers on a deserted countryside station at night, letting the stillness and pale lighting do the work.</span><span class="lang-ja" lang="ja">夜の田舎の無人駅を静かに映した雰囲気系のホラー映像リール。</span></p>
+            <p class="card__note"><span class="lang-en">Nothing appears to happen—and yet the emptiness feels thick enough to breathe back at you.</span><span class="lang-ja" lang="ja">何も起きていないように見える静けさと白い光だけで、十分に気配が立ち上がる。</span></p>
+            <p class="card__context"><span class="lang-en"><strong>Cultural Note:</strong> Scattered across rural Japan are hundreds of <em>mujin-eki</em> (無人駅)—tiny unstaffed stations with a single platform, a vending machine, and pitch-black fields beyond the light.</span><span class="lang-ja" lang="ja"><strong>文化補足：</strong>日本の地方には、ホームと自販機だけの小さな「無人駅」が点在しており、蛍光灯の明かりの先には真っ暗な田畑や山が広がっている。</span></p>
             <div class="card__foot">
               <span class="card__author">@kouzoujpjp</span>
-              <a class="card__source" href="https://www.instagram.com/reel/DXkkjSXyF_g/" target="_blank" rel="noopener noreferrer">View on Instagram ↗</a>
+              <a class="card__source" href="https://www.instagram.com/reel/DXkkjSXyF_g/" target="_blank" rel="noopener noreferrer"><span class="lang-en">View on Instagram ↗</span><span class="lang-ja" lang="ja">Instagramで見る ↗</span></a>
             </div>
           </article>
 
@@ -2144,20 +2247,20 @@
             <div class="card__top">
               <div class="card__left">
                 <span class="card__index">16</span>
-                <span class="card__likes card__likes--quiet">61 likes</span>
+                <span class="card__likes card__likes--quiet"><span class="lang-en">61 likes</span><span class="lang-ja" lang="ja">61いいね</span></span>
               </div>
               <div class="card__right">
-                <span class="card__kind">X Audio Reading</span>
+                <span class="card__kind"><span class="lang-en">X Audio Reading</span><span class="lang-ja" lang="ja">X 朗読</span></span>
                 <span class="card__kanji" aria-hidden="true" lang="ja">辻</span>
               </div>
             </div>
-            <h3 class="card__hook">Something waiting where two roads meet—the "Crossroads."</h3>
-            <p class="card__summary">A brief narrated audio video recounting a brush with an unexplained presence lingering at a quiet crossroads (<em>jūjiro</em>).</p>
-            <p class="card__note">A calm, unhurried voice turns one of Japan's oldest folklore motifs into a quiet modern chill.</p>
-            <p class="card__context"><strong>Cultural Note:</strong> In Japanese folklore, crossroads (<em>tsuji</em> / <em>jūjiro</em>, 十字路) are liminal borders between worlds where spirits, curses, and wandering <em>yōkai</em> converge—once guarded by roadside <em>dōsojin</em> stone deities.</p>
+            <h3 class="card__hook"><span class="lang-en">Something waiting where two roads meet—the "Crossroads."</span><span class="lang-ja" lang="ja">道の交わる場所、「十字路」にいた存在。</span></h3>
+            <p class="card__summary"><span class="lang-en">A brief narrated audio video recounting a brush with an unexplained presence lingering at a quiet crossroads (<em>jūjiro</em>).</span><span class="lang-ja" lang="ja">十字路に現れる存在にまつわる体験談を、短尺の朗読動画に仕立てたポスト。</span></p>
+            <p class="card__note"><span class="lang-en">A calm, unhurried voice turns one of Japan's oldest folklore motifs into a quiet modern chill.</span><span class="lang-ja" lang="ja">昔から境界を連想させる「十字路」のモチーフを、短い朗読でさらりと聴かせる。</span></p>
+            <p class="card__context"><span class="lang-en"><strong>Cultural Note:</strong> In Japanese folklore, crossroads (<em>tsuji</em> / <em>jūjiro</em>, 十字路) are liminal borders between worlds where spirits, curses, and wandering <em>yōkai</em> converge—once guarded by roadside <em>dōsojin</em> stone deities.</span><span class="lang-ja" lang="ja"><strong>文化補足：</strong>日本の民俗伝承において「辻・十字路」は霊や呪い、妖怪が行き交う境界の場とされ、かつては道祖神などの石仏が魔除けとして祀られた。</span></p>
             <div class="card__foot">
               <span class="card__author">@cochicosama</span>
-              <a class="card__source" href="https://x.com/cochicosama/status/2131222655877668960" target="_blank" rel="noopener noreferrer">View on X ↗</a>
+              <a class="card__source" href="https://x.com/cochicosama/status/2131222655877668960" target="_blank" rel="noopener noreferrer"><span class="lang-en">View on X ↗</span><span class="lang-ja" lang="ja">Xで見る ↗</span></a>
             </div>
           </article>
 
@@ -2166,20 +2269,20 @@
             <div class="card__top">
               <div class="card__left">
                 <span class="card__index">17</span>
-                <span class="card__likes card__likes--quiet">35 likes</span>
+                <span class="card__likes card__likes--quiet"><span class="lang-en">35 likes</span><span class="lang-ja" lang="ja">35いいね</span></span>
               </div>
               <div class="card__right">
-                <span class="card__kind">Threads Account</span>
+                <span class="card__kind"><span class="lang-en">Threads Account</span><span class="lang-ja" lang="ja">Threads 体験談</span></span>
                 <span class="card__kanji" aria-hidden="true" lang="ja">墓</span>
               </div>
             </div>
-            <h3 class="card__hook">Whispering "Long time no see" at a grave—and hearing a quiet "Yeah" answer back.</h3>
-            <p class="card__summary">A spare, unadorned Threads account: while visiting a grave, the poster murmured "Long time no see" to themselves and clearly heard a soft "Un" ("Yeah") in reply.</p>
-            <p class="card__note">Zero buildup, zero dramatic twist—just a single gentle syllable that refuses to leave your ears.</p>
-            <p class="card__context"><strong>Cultural Note:</strong> During <em>hakamairi</em> (墓参り, family grave visits), it is completely normal in Japan to wash the headstone, burn incense, and speak conversationally to the deceased—never expecting an audible answer.</p>
+            <h3 class="card__hook"><span class="lang-en">Whispering "Long time no see" at a grave—and hearing a quiet "Yeah" answer back.</span><span class="lang-ja" lang="ja">墓参りで「久しぶり」と独り言を言ったら、「うん」と返ってきた。</span></h3>
+            <p class="card__summary"><span class="lang-en">A spare, unadorned Threads account: while visiting a grave, the poster murmured "Long time no see" to themselves and clearly heard a soft "Un" ("Yeah") in reply.</span><span class="lang-ja" lang="ja">墓参りの際、何気なく「久しぶり」と独り言を漏らしたところ「うん」と返事が聞こえた短い体験談。</span></p>
+            <p class="card__note"><span class="lang-en">Zero buildup, zero dramatic twist—just a single gentle syllable that refuses to leave your ears.</span><span class="lang-ja" lang="ja">怖がらせようとする飾りが一切ないからこそ、たった二文字の返事が静かに刺さる。</span></p>
+            <p class="card__context"><span class="lang-en"><strong>Cultural Note:</strong> During <em>hakamairi</em> (墓参り, family grave visits), it is completely normal in Japan to wash the headstone, burn incense, and speak conversationally to the deceased—never expecting an audible answer.</span><span class="lang-ja" lang="ja"><strong>文化補足：</strong>日本の墓参りでは、墓石を清めて線香を手向け、故人に普段通りに話しかけるのが自然な習慣だが、もちろん声で返事が返ることはない。</span></p>
             <div class="card__foot">
               <span class="card__author">@sarayoshida</span>
-              <a class="card__source" href="https://www.threads.com/@sarayoshida/post/Df30h8Ek9fa" target="_blank" rel="noopener noreferrer">View on Threads ↗</a>
+              <a class="card__source" href="https://www.threads.com/@sarayoshida/post/Df30h8Ek9fa" target="_blank" rel="noopener noreferrer"><span class="lang-en">View on Threads ↗</span><span class="lang-ja" lang="ja">Threadsで見る ↗</span></a>
             </div>
           </article>
 
@@ -2188,19 +2291,19 @@
             <div class="card__top">
               <div class="card__left">
                 <span class="card__index">18</span>
-                <span class="card__likes card__likes--quiet">29 likes</span>
+                <span class="card__likes card__likes--quiet"><span class="lang-en">29 likes</span><span class="lang-ja" lang="ja">29いいね</span></span>
               </div>
               <div class="card__right">
-                <span class="card__kind">Threads Account</span>
+                <span class="card__kind"><span class="lang-en">Threads Account</span><span class="lang-ja" lang="ja">Threads 体験談</span></span>
                 <span class="card__kanji" aria-hidden="true" lang="ja">席</span>
               </div>
             </div>
-            <h3 class="card__hook">Driving a mountain pass alone at midnight—when the empty passenger seat's seatbelt alarm chimes on.</h3>
-            <p class="card__summary">A short firsthand post from a driver crossing a dark mountain road completely alone when the front passenger seat's unbuckled-seatbelt warning suddenly began beeping.</p>
-            <p class="card__note">One mundane dashboard sensor is all it takes to announce an invisible weight sitting inches from your shoulder.</p>
+            <h3 class="card__hook"><span class="lang-en">Driving a mountain pass alone at midnight—when the empty passenger seat's seatbelt alarm chimes on.</span><span class="lang-ja" lang="ja">深夜の峠道、一人で運転中に無人の助手席からシートベルト警告音が鳴った。</span></h3>
+            <p class="card__summary"><span class="lang-en">A short firsthand post from a driver crossing a dark mountain road completely alone when the front passenger seat's unbuckled-seatbelt warning suddenly began beeping.</span><span class="lang-ja" lang="ja">深夜に一人で峠道を運転していたところ、誰も乗っていないはずの助手席のシートベルト警告が突然作動したという短い体験談。</span></p>
+            <p class="card__note"><span class="lang-en">One mundane dashboard sensor is all it takes to announce an invisible weight sitting inches from your shoulder.</span><span class="lang-ja" lang="ja">普段は気にも留めない車の警告音ひとつで、夜の車内に「何かの重さ」が浮かび上がる。</span></p>
             <div class="card__foot">
               <span class="card__author">@qumecheeee_</span>
-              <a class="card__source" href="https://www.threads.com/@qumecheeee_/post/Df84Weak73f" target="_blank" rel="noopener noreferrer">View on Threads ↗</a>
+              <a class="card__source" href="https://www.threads.com/@qumecheeee_/post/Df84Weak73f" target="_blank" rel="noopener noreferrer"><span class="lang-en">View on Threads ↗</span><span class="lang-ja" lang="ja">Threadsで見る ↗</span></a>
             </div>
           </article>
         </div>
@@ -2241,26 +2344,26 @@
               <line x1="85" y1="46" x2="85" y2="70" stroke="#dc4336" stroke-width="1.5"/>
             </svg>
           </div>
-          <p class="story-bridge__en">THROUGH THE FUSUMA GAP — ORIGINAL SHORT STORY</p>
+          <p class="story-bridge__en"><span class="lang-en">THROUGH THE FUSUMA GAP — ORIGINAL SHORT STORY</span><span class="lang-ja" lang="ja">押入れの隙間から ―― オリジナル短編</span></p>
           <p class="story-bridge__tc" lang="zh-Hant">推開拉門縫隙——原創怪談短篇</p>
         </div>
 
         <article class="story-paper" id="storyPaper">
           <header class="story-header">
             <div class="story-header__main">
-              <div class="story-kicker">ORIGINAL SHORT STORY — 01 // PREVIEW</div>
-              <h2 class="story-title" id="story-title">Oku-chan</h2>
+              <div class="story-kicker"><span class="lang-en">ORIGINAL SHORT STORY — 01 // PREVIEW</span><span class="lang-ja" lang="ja">オリジナル短編 第1作 // あらすじ紹介</span></div>
+              <h2 class="story-title" id="story-title"><span class="lang-en">Oku-chan</span><span class="lang-ja" lang="ja">おくちゃん</span></h2>
               <p class="story-title__sub">
                 <span lang="zh-Hant">《奧醬》</span>
-                <span class="story-title__jp-tag" lang="ja">原題：『おくちゃん』</span>
+                <span class="story-title__jp-tag"><span class="lang-en" lang="ja">原題：『おくちゃん』</span><span class="lang-ja" lang="en">英題：Oku-chan</span></span>
               </p>
               <div class="story-ruler" aria-hidden="true">
                 <span>DEPTH 78 cm</span>
                 <span class="story-ruler__line"></span>
-                <span>WASHITSU EAST OSHIIRE</span>
+                <span><span class="lang-en">WASHITSU EAST OSHIIRE</span><span class="lang-ja" lang="ja">和室・東側押入</span></span>
               </div>
               <div class="story-meta-row">
-                <span>Japanese Original · ~7 min read</span>
+                <span><span class="lang-en">Japanese Original · ~7 min read</span><span class="lang-ja" lang="ja">日本語オリジナル短編 · 読了目安 約7分</span></span>
                 <span lang="zh-Hant">折疊導讀／點擊展開</span>
               </div>
             </div>
@@ -2268,15 +2371,16 @@
           </header>
 
           <!-- Opening Hook Line -->
-          <p class="story-opening">"The closet was only 78 centimeters deep."</p>
+          <p class="story-opening"><span class="lang-en">"The closet was only 78 centimeters deep."</span><span class="lang-ja" lang="ja">押入れの奥行きは、七十八センチしかなかった。</span></p>
           <p class="story-opening__bilingual">
-            <span lang="ja">押入れの奥行きは、七十八センチしかなかった。</span> / <span lang="zh-Hant">壁櫥的深度，只有七十八公分。</span>
+            <span class="lang-en" lang="ja">押入れの奥行きは、七十八センチしかなかった。</span><span class="lang-ja" lang="en">"The closet was only 78 centimeters deep."</span> / <span lang="zh-Hant">壁櫥的深度，只有七十八公分。</span>
           </p>
 
           <!-- Folded Opt-In Preview -->
           <div class="story-preview" id="storyPreview">
             <p class="story-preview__tease">
-              No matter how many times she measures it with a steel tape, it stops at seventy-eight centimeters. Yet the child who used to sit across from her inside the dark closet was always much farther away—small and pale, floating at the far end of an impossible darkness.
+              <span class="lang-en">No matter how many times she measures it with a steel tape, it stops at seventy-eight centimeters. Yet the child who used to sit across from her inside the dark closet was always much farther away—small and pale, floating at the far end of an impossible darkness.</span>
+              <span class="lang-ja" lang="ja">巻き尺で何度測っても、七十八センチで止まってしまう。けれど記憶の中、暗い押入れの向こう側に座っていた「あの子」はいつももっと遠くにいて、あり得ない深さの暗がりの奥に、小さく白い顔を浮かべていた。</span>
             </p>
             <div class="story-preview__actions">
               <button
@@ -2286,7 +2390,7 @@
                 aria-expanded="false"
                 aria-controls="storyPanel"
               >
-                <span>Open Synopsis &amp; Cultural Guide</span>
+                <span><span class="lang-en">Open Synopsis &amp; Cultural Guide</span><span class="lang-ja" lang="ja">あらすじと背景ガイドを読む</span></span>
                 <span aria-hidden="true">↓</span>
               </button>
               <span class="story-preview__hint" lang="zh-Hant">點擊展開英文簡介與日文全文連結</span>
@@ -2297,13 +2401,16 @@
           <div class="story-panel" id="storyPanel" hidden>
             <div class="story-synopsis">
               <p>
-                Clearing out her family's forty-year-old house for sale, a thirty-four-year-old woman checks the real-estate floorplan—and notices an unlabeled, doorless rectangle drawn right behind the tatami room's <em>oshiire</em> closet. The agent laughs it off as sealed-off dead space beneath the stairs. When she empties the closet and taps the back plywood panel, it answers with a hollow knock.
+                <span class="lang-en">Clearing out her family's forty-year-old house for sale, a thirty-four-year-old woman checks the real-estate floorplan—and notices an unlabeled, doorless rectangle drawn right behind the tatami room's <em>oshiire</em> closet. The agent laughs it off as sealed-off dead space beneath the stairs. When she empties the closet and taps the back plywood panel, it answers with a hollow knock.</span>
+                <span class="lang-ja" lang="ja">売却のため築四十年の実家を片付けていた三十四歳の女性は、不動産屋の間取り図を見て、和室の押入れの裏に扉も名前もない四角い区画があることに気づく。担当者は階段下の塞いだデッドスペースだと笑い飛ばすが、押入れを空にして奥のベニヤ板を叩いてみると、中が空洞のような軽い音が返ってきた。</span>
               </p>
               <p>
-                The sound wakes a buried childhood memory: a quiet playmate she called "Oku-chan" ("the one in the back"), who only existed when the <em>fusuma</em> sliding doors were pulled completely shut with not even a centimeter of light leaking in. Oku-chan smelled of camphor mothballs, knew everything happening inside the house, and once reached across the dark with a cold, dust-gritty hand.
+                <span class="lang-en">The sound wakes a buried childhood memory: a quiet playmate she called "Oku-chan" ("the one in the back"), who only existed when the <em>fusuma</em> sliding doors were pulled completely shut with not even a centimeter of light leaking in. Oku-chan smelled of camphor mothballs, knew everything happening inside the house, and once reached across the dark with a cold, dust-gritty hand.</span>
+                <span class="lang-ja" lang="ja">その音が、忘れていた幼少期の記憶を呼び覚ます。ふすまを一センチの隙間もなく閉め切ったときだけ現れる、いつも奥にいる遊び相手――「おくちゃん」。樟脳の匂いをまとい、家の中の出来事を何でも知っていたあの子は、一度だけ暗がりの向こうから冷たく埃でざらついた手を伸ばしてきたことがあった。</span>
               </p>
               <p>
-                Visiting her aging mother at a group home—and later flipping through yellowing childhood photo albums from her Shichi-Go-San shrine visits—she uncovers an unsettling detail about what she used to say whenever she crawled into that closet, and a small discrepancy in her own face that refuses to add up.
+                <span class="lang-en">Visiting her aging mother at a group home—and later flipping through yellowing childhood photo albums from her Shichi-Go-San shrine visits—she uncovers an unsettling detail about what she used to say whenever she crawled into that closet, and a small discrepancy in her own face that refuses to add up.</span>
+                <span class="lang-ja" lang="ja">グループホームに入居した母を見舞い、やがて七五三の頃の色褪せたアルバムをめくっていくうち、彼女は幼い自分が押入れに入るときに口にしていた言葉と、写真に写る自分の顔に潜む、どうしても辻褄の合わない小さな違和感に辿り着く。</span>
               </p>
 
               <div class="story-synopsis__tc" lang="zh-Hant">
@@ -2313,16 +2420,23 @@
             </div>
 
             <div class="story-glossary">
-              <p class="story-glossary__title">CULTURAL NOTES FOR READERS // 日常背景小記</p>
+              <p class="story-glossary__title"><span class="lang-en">CULTURAL NOTES FOR READERS</span><span class="lang-ja" lang="ja">作品を読むための背景メモ</span> // 日常背景小記</p>
               <ul>
-                <li><strong>Oshiire (押入れ) &amp; Fusuma (襖):</strong> A deep built-in Japanese closet used to store folded futons, hidden behind opaque paper-covered sliding doors—often a child's secret hideout.</li>
-                <li><strong>Tadaima / Ittekimasu:</strong> Everyday Japanese phrases spoken at the front door ("I'm home" when returning, "I'm heading out" when leaving). Hearing them reversed inside a closet changes everything.</li>
+                <li>
+                  <span class="lang-en"><strong>Oshiire (押入れ) &amp; Fusuma (襖):</strong> A deep built-in Japanese closet used to store folded futons, hidden behind opaque paper-covered sliding doors—often a child's secret hideout.</span>
+                  <span class="lang-ja" lang="ja"><strong>押入れと襖（ふすま）：</strong>布団をしまうために和室に設けられた奥行きの深い収納と、不透明な引き戸。子どもにとっては格好の秘密基地になりやすい場所。</span>
+                </li>
+                <li>
+                  <span class="lang-en"><strong>Tadaima / Ittekimasu:</strong> Everyday Japanese phrases spoken at the front door ("I'm home" when returning, "I'm heading out" when leaving). Hearing them reversed inside a closet changes everything.</span>
+                  <span class="lang-ja" lang="ja"><strong>「ただいま」と「いってきます」：</strong>本来は玄関で帰宅時と外出時に交わす日常の挨拶。押入れの中に対してその言葉が逆転して使われるとき、意味が一変する。</span>
+                </li>
               </ul>
             </div>
 
             <div class="story-cta-box">
               <p class="story-cta-box__note">
-                The complete original short story <strong>『おくちゃん』</strong> is published in Japanese on our sister archive. Follow the link below to read the full text.
+                <span class="lang-en">The complete original short story <strong>『おくちゃん』</strong> is published in Japanese on our sister archive. Follow the link below to read the full text.</span>
+                <span class="lang-ja" lang="ja">オリジナル短編<strong>『おくちゃん』</strong>の全文は、日本語版の姉妹アーカイブで公開しています。下のリンクから本編をお読みいただけます。</span>
               </p>
               <a
                 class="story-cta-link"
@@ -2330,14 +2444,14 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span>Read the Full Japanese Original (『おくちゃん』全文) ↗</span>
+                <span><span class="lang-en">Read the Full Japanese Original (『おくちゃん』全文) ↗</span><span class="lang-ja" lang="ja">日本語版で『おくちゃん』全文を読む ↗</span></span>
               </a>
             </div>
 
             <footer class="story-end">
-              <span>Original Short Story #01 — Preview</span>
+              <span><span class="lang-en">Original Short Story #01 — Preview</span><span class="lang-ja" lang="ja">オリジナル短編 第1作 — あらすじ紹介</span></span>
               <div>
-                <button type="button" class="story-close-btn" id="storyCloseBtn">Fold Preview ↑</button>
+                <button type="button" class="story-close-btn" id="storyCloseBtn"><span class="lang-en">Fold Preview ↑</span><span class="lang-ja" lang="ja">紹介を閉じる ↑</span></button>
                 <span class="story-end__mark" lang="ja">了</span>
               </div>
             </footer>
@@ -2352,24 +2466,25 @@
     <div class="wrap">
       <div class="colophon__copy">
         <span class="colophon__brand">
-          THINGS THAT SHOULD NOT BE THERE
+          <span class="lang-en">THINGS THAT SHOULD NOT BE THERE</span><span class="lang-ja" lang="ja">綻びの収集箱</span>
           <span class="colophon__sub" lang="zh-Hant">— 不該存在的東西</span>
-          <span class="colophon__sub" lang="ja">— 綻びの収集箱</span>
+          <span class="colophon__sub"><span class="lang-en" lang="ja">— 綻びの収集箱</span><span class="lang-ja" lang="en">— THINGS THAT SHOULD NOT BE THERE</span></span>
         </span>
         <span>
-          OVERSEAS #01 ·
-          <a class="colophon__jp-link" href="https://swimukichi.github.io/things-that-should-not-be-there/" target="_blank" rel="noopener noreferrer">Japanese Edition ↗</a>
+          <span class="lang-en">OVERSEAS #01 ·</span><span class="lang-ja" lang="ja">海外版 #01 ·</span>
+          <a class="colophon__jp-link" href="https://swimukichi.github.io/things-that-should-not-be-there/" target="_blank" rel="noopener noreferrer"><span class="lang-en">Japanese Edition ↗</span><span class="lang-ja" lang="ja">日本語版サイト ↗</span></a>
         </span>
       </div>
     </div>
   </footer>
 
-  <button type="button" class="back-top" id="backTop" aria-label="Back to top">↑</button>
+  <button type="button" class="back-top" id="backTop" aria-label="Back to top" data-aria-en="Back to top" data-aria-ja="ページの先頭へ戻る">↑</button>
 
   <script>
     (function () {
       'use strict';
 
+      var root = document.documentElement;
       var progressFill = document.getElementById('progressFill');
       var backTop = document.getElementById('backTop');
       var storySection = document.getElementById('story-01');
@@ -2377,6 +2492,8 @@
       var storyPanel = document.getElementById('storyPanel');
       var storyOpenBtn = document.getElementById('storyOpenBtn');
       var storyCloseBtn = document.getElementById('storyCloseBtn');
+      var langButtons = document.querySelectorAll('[data-set-lang]');
+      var ariaTargets = document.querySelectorAll('[data-aria-en][data-aria-ja]');
 
       function onScroll() {
         var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
@@ -2388,6 +2505,33 @@
         if (backTop) {
           backTop.classList.toggle('is-visible', scrollTop > 480);
         }
+      }
+
+      function setLanguage(lang) {
+        if (lang !== 'en' && lang !== 'ja') return;
+        root.setAttribute('data-lang', lang);
+        root.setAttribute('lang', lang);
+        for (var i = 0; i < langButtons.length; i++) {
+          var btn = langButtons[i];
+          var isActive = btn.getAttribute('data-set-lang') === lang;
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        }
+        for (var j = 0; j < ariaTargets.length; j++) {
+          var el = ariaTargets[j];
+          var label = el.getAttribute(lang === 'ja' ? 'data-aria-ja' : 'data-aria-en');
+          if (label) {
+            el.setAttribute('aria-label', label);
+          }
+        }
+        onScroll();
+      }
+
+      for (var k = 0; k < langButtons.length; k++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            setLanguage(btn.getAttribute('data-set-lang'));
+          });
+        })(langButtons[k]);
       }
 
       function setStoryOpen(isOpen, scrollBack) {
@@ -2422,7 +2566,7 @@
       }
 
       window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
+      setLanguage('en');
     })();
   </script>
 </body>
