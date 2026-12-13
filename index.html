@@ -1,0 +1,2429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="THINGS THAT SHOULD NOT BE THERE — 不該存在的東西 — 綻びの収集箱. A curated archive of 18 viral Japanese social-media horror clips, spirit photos, manga, and real-life kaidan for overseas readers, plus a preview of the original short story Oku-chan.">
+  <title>THINGS THAT SHOULD NOT BE THERE — 不該存在的東西 — 綻びの収集箱</title>
+  <link rel="canonical" href="https://swimukichi.github.io/things-that-should-not-be-there-en/">
+  <!-- Open Graph / OGP -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:site_name" content="THINGS THAT SHOULD NOT BE THERE">
+  <meta property="og:url" content="https://swimukichi.github.io/things-that-should-not-be-there-en/">
+  <meta property="og:title" content="THINGS THAT SHOULD NOT BE THERE — 不該存在的東西 — 綻びの収集箱">
+  <meta property="og:description" content="One small crack in ordinary Japanese daily life. 18 haunting Japanese social-media horror finds curated for overseas readers, plus a preview of the original short story Oku-chan (おくちゃん).">
+  <meta property="og:image" content="https://swimukichi.github.io/things-that-should-not-be-there-en/thumbnail.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="2048">
+  <meta property="og:image:height" content="1152">
+  <meta property="og:image:alt" content="THINGS THAT SHOULD NOT BE THERE — 不該存在的東西 — 綻びの収集箱. Nested cracked wooden boxes in a dimly lit Japanese tatami room.">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="THINGS THAT SHOULD NOT BE THERE — 不該存在的東西 — 綻びの収集箱">
+  <meta name="twitter:description" content="18 viral Japanese horror reels, spirit photos, manga, and quiet midnight kaidan curated with cultural notes, plus a preview of the original short story Oku-chan.">
+  <meta name="twitter:image" content="https://swimukichi.github.io/things-that-should-not-be-there-en/thumbnail.jpg">
+  <meta name="twitter:image:alt" content="THINGS THAT SHOULD NOT BE THERE — 不該存在的東西 — 綻びの収集箱. Nested cracked wooden boxes in a dimly lit Japanese tatami room.">
+  <style>
+    /* =========================================================
+       Design System — Japanese Kaidan Archive (和の怪談アーカイブ)
+       Aged Washi Paper × Deep Indigo (藍) × Torii Vermilion (朱) × Sumi Ink (墨)
+       Readability first: warm high-contrast washi cards framed by
+       nocturnal indigo thresholds, shoji lattices, torii silhouettes,
+       parted fusuma doors, sumi ink brush strokes, and vertical Japanese accents.
+       ========================================================= */
+    :root {
+      /* Aged Washi Paper Grounds (Main Archive) */
+      --washi: #ece4d4;
+      --washi-mid: #e5dcc9;
+      --washi-deep: #dcd2bd;
+      --washi-card: #f6f0e4;
+      --washi-card-hover: #fbf6ec;
+      --washi-quiet: #efe7d8;
+
+      /* Deep Japanese Indigo (藍色・勝色・鉄紺) */
+      --indigo-night: #0d1624;
+      --indigo-deep: #142236;
+      --indigo: #1c324f;
+      --indigo-mid: #284569;
+      --indigo-soft: #436082;
+      --indigo-tint: rgba(28, 50, 79, 0.08);
+      --indigo-border: rgba(28, 50, 79, 0.24);
+
+      /* Shrine Vermilion / Hanko Cinnabar (朱色・鳥居の朱) */
+      --vermilion: #b8291e;
+      --vermilion-bright: #dc4336;
+      --vermilion-deep: #861b13;
+      --vermilion-wash: rgba(184, 41, 30, 0.085);
+      --vermilion-border: rgba(184, 41, 30, 0.34);
+
+      /* Sumi Ink on Washi (WCAG AAA / AA high contrast) */
+      --sumi: #171614;
+      --sumi-body: #322f2a;
+      --sumi-muted: #585248;
+      --sumi-faint: #736b5f;
+      --line-washi: #cfc5b2;
+      --line-washi-strong: #b4a792;
+
+      /* Warm Ivory Ink on Nocturnal Indigo */
+      --ivory: #f3ecdd;
+      --ivory-body: #d6cebe;
+      --ivory-muted: #a6a092;
+      --ivory-faint: #848179;
+      --line-indigo: #253852;
+      --line-indigo-strong: #375072;
+
+      /* Typography (Zero external dependencies) */
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Hiragino Sans", sans-serif;
+      --font-serif: Georgia, "Times New Roman", "Hiragino Mincho ProN", "Songti TC", "Yu Mincho", serif;
+      --font-cjk: "Hiragino Mincho ProN", "Yu Mincho", "Songti TC", "Noto Serif TC", "PMingLiU", Georgia, serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+      --col-max: 720px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--indigo-night);
+      color: var(--sumi);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      position: relative;
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: var(--sumi);
+      background-color: var(--washi);
+      /* Subtle aged washi mottling & faint fiber lines */
+      background-image:
+        radial-gradient(ellipse 90% 40% at 12% 18%, rgba(28, 50, 79, 0.055) 0%, transparent 60%),
+        radial-gradient(ellipse 75% 45% at 88% 46%, rgba(138, 108, 72, 0.09) 0%, transparent 62%),
+        radial-gradient(ellipse 80% 40% at 24% 80%, rgba(28, 50, 79, 0.06) 0%, transparent 60%),
+        repeating-linear-gradient(
+          90deg,
+          transparent 0px,
+          transparent 59px,
+          rgba(28, 50, 79, 0.022) 60px
+        );
+      min-height: 100vh;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Washi Kozo Fiber Texture Overlay */
+    .washi-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      pointer-events: none;
+      opacity: 0.065;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23w)'/%3E%3C/svg%3E");
+      background-size: 220px 220px;
+    }
+
+    @keyframes emberPulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 8px rgba(220, 67, 54, 0.72); }
+      50% { opacity: 0.35; box-shadow: 0 0 2px rgba(220, 67, 54, 0.2); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--vermilion-bright);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--vermilion);
+      color: #ffffff;
+      padding: 0.6rem 1rem;
+      font-weight: 700;
+      z-index: 200;
+    }
+    .skip-link:focus {
+      left: 0.75rem;
+      top: 0.75rem;
+    }
+
+    /* Reading Progress Hairline (Vermilion & Indigo) */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 160;
+      background: rgba(13, 22, 36, 0.25);
+      pointer-events: none;
+    }
+    .progress-bar__fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--indigo-mid), var(--vermilion), var(--vermilion-bright));
+      transition: width 70ms linear;
+    }
+
+    /* Single-Column Container */
+    .wrap {
+      width: 100%;
+      max-width: var(--col-max);
+      margin: 0 auto;
+      padding: 0 1.2rem;
+      position: relative;
+    }
+
+    /* =========================================================
+       Sticky Top Bar — Deep Indigo Lacquer × Vermilion Seal
+       ========================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 130;
+      background: rgba(13, 22, 36, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line-indigo);
+      box-shadow: 0 4px 18px rgba(7, 12, 20, 0.35);
+      color: var(--ivory);
+    }
+
+    .topbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 52px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.58rem;
+      min-width: 0;
+    }
+
+    /* Traditional Japanese Hanko Seal Stamp */
+    .brand__seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border: 1.5px solid var(--vermilion-bright);
+      background: rgba(184, 41, 30, 0.18);
+      color: #ffdad6;
+      font-family: var(--font-cjk);
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1;
+      flex-shrink: 0;
+      border-radius: 2px;
+    }
+
+    .brand__title {
+      font-family: var(--font-serif);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ivory);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar__jump {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #ffe3df;
+      padding: 0.3rem 0.68rem;
+      border: 1px solid rgba(220, 67, 54, 0.52);
+      background: rgba(184, 41, 30, 0.22);
+      border-radius: 2px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .topbar__jump:hover {
+      background: var(--vermilion);
+      border-color: var(--vermilion-bright);
+      color: #ffffff;
+    }
+
+    /* =========================================================
+       HERO — Moonlit Indigo Threshold × Shoji Lattice × Vertical Kanji
+       ========================================================= */
+    .hero {
+      position: relative;
+      color: var(--ivory);
+      padding: 1.65rem 0 2.6rem;
+      background-color: var(--indigo-night);
+      background-image:
+        radial-gradient(ellipse 85% 55% at 50% 0%, rgba(184, 41, 30, 0.16) 0%, transparent 62%),
+        radial-gradient(ellipse 70% 50% at 15% 75%, rgba(40, 69, 105, 0.34) 0%, transparent 60%),
+        linear-gradient(180deg, #0d1624 0%, #132134 55%, #0e1828 100%);
+      overflow: hidden;
+    }
+
+    /* Shoji Lattice Subtle Backdrop inside Hero */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(90deg, rgba(243, 236, 221, 0.04) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(243, 236, 221, 0.035) 1px, transparent 1px);
+      background-size: 64px 48px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.2) 85%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.2) 85%, transparent 100%);
+    }
+
+    /* Vertical Japanese Talisman Text Accent on Hero Right Margin */
+    .hero__vertical-jp {
+      position: absolute;
+      top: 2.1rem;
+      right: max(0.5rem, calc((100% - var(--col-max)) / 2 - 2.3rem));
+      writing-mode: vertical-rl;
+      -webkit-writing-mode: vertical-rl;
+      font-family: var(--font-cjk);
+      font-size: 0.78rem;
+      letter-spacing: 0.38em;
+      color: rgba(243, 236, 221, 0.26);
+      border-right: 1px solid rgba(220, 67, 54, 0.32);
+      padding-right: 0.38rem;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .hero-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.75rem;
+      padding: 0.38rem 0.68rem;
+      margin-bottom: 1.05rem;
+      background: rgba(9, 15, 25, 0.78);
+      border: 1px solid var(--line-indigo);
+      border-left: 3px solid var(--vermilion-bright);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ivory-muted);
+    }
+
+    .hero-hud__status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--ivory);
+      font-weight: 700;
+    }
+
+    .hero-hud__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--vermilion-bright);
+      animation: emberPulse 2.4s ease-in-out infinite;
+    }
+
+    .hero-hud__tc {
+      font-family: var(--font-cjk);
+      letter-spacing: 0.1em;
+      color: var(--ivory-body);
+    }
+
+    /* Trilingual Masthead */
+    .hero-masthead {
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 5.6vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: 0.04em;
+      margin: 0 0 0.5rem;
+      color: var(--ivory);
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
+    }
+
+    .hero-subtitles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.85rem;
+      font-family: var(--font-cjk);
+      font-size: 0.96rem;
+      letter-spacing: 0.14em;
+      color: var(--ivory-body);
+    }
+
+    .hero-subtitles__tc {
+      color: #f4d6d2;
+      font-weight: 700;
+    }
+
+    .hero-subtitles__sep {
+      color: var(--vermilion-bright);
+      font-size: 0.75rem;
+    }
+
+    .hero-subtitles__jp {
+      color: var(--ivory-muted);
+    }
+
+    /* Key Visual Frame */
+    .hero-visual {
+      position: relative;
+      margin: 0 0 1.25rem;
+      border: 1px solid var(--line-indigo-strong);
+      border-top: 3px solid var(--vermilion);
+      background: #070b12;
+      box-shadow:
+        0 18px 42px rgba(4, 8, 15, 0.72),
+        0 0 0 1px rgba(243, 236, 221, 0.06);
+    }
+
+    .hero-visual__frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #070b12;
+      overflow: hidden;
+    }
+
+    .hero-visual__img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-visual__frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 28px rgba(7, 11, 18, 0.55);
+    }
+
+    .hero-visual__cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.44rem 0.7rem;
+      background: rgba(9, 15, 25, 0.95);
+      border-top: 1px solid var(--line-indigo);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      color: var(--ivory-muted);
+    }
+
+    .hero-visual__cap-alert {
+      color: #ff7a70;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Hook-first Catchphrase */
+    .hero__catch {
+      font-family: var(--font-serif);
+      font-size: clamp(1.26rem, 4.5vw, 1.65rem);
+      font-weight: 700;
+      line-height: 1.42;
+      margin: 0 0 0.35rem;
+      color: var(--ivory);
+    }
+
+    .hero__catch-accent {
+      color: #ff7c72;
+      border-bottom: 2px solid var(--vermilion);
+      padding-bottom: 1px;
+    }
+
+    .hero__catch-tc {
+      margin: 0 0 0.95rem;
+      font-family: var(--font-cjk);
+      font-size: 0.92rem;
+      letter-spacing: 0.1em;
+      color: var(--ivory-muted);
+    }
+
+    .hero__lead {
+      margin: 0 0 1.4rem;
+      font-size: 0.94rem;
+      line-height: 1.78;
+      color: var(--ivory-body);
+      max-width: 42em;
+    }
+
+    /* Specimen Teaser Box */
+    .teaser-box {
+      position: relative;
+      background:
+        radial-gradient(circle at 96% 10%, rgba(184, 41, 30, 0.18) 0%, transparent 45%),
+        rgba(17, 30, 48, 0.88);
+      border: 1px solid var(--line-indigo-strong);
+      border-top: 2px solid var(--vermilion-bright);
+      padding: 1.1rem 1.15rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.05rem;
+      align-items: center;
+      margin-bottom: 1.45rem;
+      box-shadow: 0 10px 26px rgba(4, 8, 15, 0.45);
+    }
+
+    .teaser-box__label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #ff857b;
+      margin: 0 0 0.65rem;
+    }
+
+    .teaser-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.58rem;
+    }
+
+    .teaser-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 0.58rem;
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      line-height: 1.44;
+      color: var(--ivory);
+    }
+
+    .teaser-tag {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.12rem 0.44rem;
+      background: var(--indigo);
+      border: 1px solid var(--indigo-soft);
+      color: var(--ivory);
+      flex-shrink: 0;
+      letter-spacing: 0.03em;
+    }
+
+    .teaser-tag--vermilion {
+      background: var(--vermilion);
+      border-color: var(--vermilion-bright);
+      color: #ffffff;
+    }
+
+    .teaser-diagram {
+      width: 126px;
+      flex-shrink: 0;
+      padding-left: 0.95rem;
+      border-left: 1px dashed var(--line-indigo-strong);
+    }
+
+    .teaser-diagram svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .teaser-diagram__cap {
+      display: none;
+      font-size: 0.74rem;
+      line-height: 1.5;
+      color: var(--ivory-muted);
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.7rem 1rem;
+    }
+
+    .hero__start {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(180deg, #c93326 0%, #962016 100%);
+      padding: 0.74rem 1.32rem;
+      border: 1px solid #eb5e52;
+      box-shadow: 0 6px 20px rgba(184, 41, 30, 0.34);
+      transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+    }
+
+    .hero__start:hover {
+      background: linear-gradient(180deg, #dc3d30 0%, #a8251a 100%);
+      box-shadow: 0 8px 24px rgba(220, 67, 54, 0.42);
+      transform: translateY(-1px);
+    }
+
+    .hero__hint {
+      font-size: 0.8rem;
+      color: var(--ivory-muted);
+    }
+
+    /* Sumi Ink Brush Transition from Nocturnal Indigo into Aged Washi */
+    .ink-transition {
+      display: block;
+      width: 100%;
+      line-height: 0;
+      background: var(--washi);
+      margin-top: -1px;
+    }
+    .ink-transition svg {
+      display: block;
+      width: 100%;
+      height: 36px;
+    }
+
+    /* =========================================================
+       CHAPTERS ON AGED WASHI PAPER
+       Gradual deepening from warm washi -> dusk -> twilight
+       ========================================================= */
+    .chapter {
+      padding: 2.35rem 0 0.75rem;
+      position: relative;
+    }
+
+    .chapter--mid {
+      background: linear-gradient(180deg, var(--washi) 0%, var(--washi-mid) 25%, var(--washi-mid) 100%);
+    }
+
+    .chapter--deep {
+      background: linear-gradient(180deg, var(--washi-mid) 0%, var(--washi-deep) 35%, #d3c8b1 100%);
+    }
+
+    /* Japanese Motif Strip (Torii / Shoji / Fusuma) */
+    .motif-strip {
+      margin-bottom: 1.3rem;
+      border: 1px solid var(--indigo-border);
+      background: var(--indigo-deep);
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(13, 22, 36, 0.14);
+    }
+
+    .motif-strip svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Chapter Header with Vertical Japanese Stamp */
+    .chapter-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.45rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--line-washi-strong);
+      position: relative;
+    }
+
+    .chapter-head::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 84px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--vermilion), var(--indigo));
+    }
+
+    .chapter-head__main {
+      min-width: 0;
+    }
+
+    .chapter-head__num {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      color: var(--vermilion);
+      margin-bottom: 0.25rem;
+    }
+
+    .chapter-head__title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.32rem, 4.8vw, 1.68rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 0.25rem;
+      color: var(--indigo-deep);
+    }
+
+    .chapter-head__tc {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-cjk);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--indigo-mid);
+    }
+
+    .chapter-head__sub {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--sumi-muted);
+      line-height: 1.58;
+    }
+
+    .chapter-head__vertical {
+      writing-mode: vertical-rl;
+      -webkit-writing-mode: vertical-rl;
+      font-family: var(--font-cjk);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      color: var(--indigo);
+      padding: 0.32rem 0.35rem;
+      border: 1px solid var(--indigo-border);
+      background: rgba(246, 240, 228, 0.7);
+      flex-shrink: 0;
+      line-height: 1.2;
+      user-select: none;
+    }
+
+    /* =========================================================
+       CURATION CARDS — Tactile Washi Field Slips
+       ========================================================= */
+    .feed {
+      display: flex;
+      flex-direction: column;
+      gap: 1.12rem;
+    }
+
+    .card {
+      position: relative;
+      background:
+        radial-gradient(ellipse 80% 70% at 100% 0%, rgba(28, 50, 79, 0.045) 0%, transparent 55%),
+        var(--washi-card);
+      border: 1px solid var(--line-washi);
+      border-left: 3px solid var(--indigo);
+      padding: 1.2rem 1.25rem 1.02rem;
+      box-shadow:
+        0 3px 12px rgba(20, 34, 54, 0.08),
+        inset 0 0 18px rgba(154, 134, 102, 0.1);
+      transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .card:hover {
+      background-color: var(--washi-card-hover);
+      border-color: var(--indigo-soft);
+      box-shadow:
+        0 6px 18px rgba(20, 34, 54, 0.12),
+        inset 0 0 18px rgba(154, 134, 102, 0.08);
+    }
+
+    /* Top 3 Feature Cards — Vermilion Seal & Shoji Corner Accents */
+    .card--top {
+      background:
+        radial-gradient(circle at 96% 8%, rgba(184, 41, 30, 0.07) 0%, transparent 45%),
+        var(--washi-card);
+      border: 1px solid var(--line-washi-strong);
+      border-top: 3px solid var(--vermilion);
+      border-left: 3px solid var(--indigo-deep);
+      padding: 1.32rem 1.28rem 1.08rem;
+      box-shadow:
+        0 6px 20px rgba(20, 34, 54, 0.12),
+        inset 0 0 22px rgba(154, 134, 102, 0.11);
+    }
+
+    .card--top::after {
+      content: "";
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      width: 11px;
+      height: 11px;
+      border-right: 1.5px solid var(--vermilion-border);
+      border-bottom: 1.5px solid var(--vermilion-border);
+      pointer-events: none;
+    }
+
+    /* Quiet Tier Cards — Deeper Aged Washi & Indigo Shadow */
+    .card--quiet {
+      background: var(--washi-quiet);
+      border: 1px solid #c3b8a3;
+      border-left: 3px solid var(--indigo-soft);
+      padding: 1.08rem 1.18rem 0.96rem;
+    }
+
+    .card--quiet:hover {
+      border-left-color: var(--vermilion);
+    }
+
+    .card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .card__left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.52rem;
+      flex-wrap: wrap;
+    }
+
+    /* Hanko-style Vermilion Index Stamp */
+    .card__index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.78rem;
+      height: 1.52rem;
+      padding: 0 0.28rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--vermilion);
+      border: 1.5px solid var(--vermilion);
+      background: var(--vermilion-wash);
+      border-radius: 2px;
+    }
+
+    .card--top .card__index {
+      background: var(--vermilion);
+      color: #ffffff;
+    }
+
+    .card__likes {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.14rem 0.5rem;
+      background: var(--indigo-deep);
+      color: var(--ivory);
+      border-radius: 2px;
+      letter-spacing: 0.02em;
+    }
+
+    .card__likes--mid {
+      background: var(--indigo-tint);
+      border: 1px solid var(--indigo-border);
+      color: var(--indigo-deep);
+    }
+
+    .card__likes--quiet {
+      background: transparent;
+      border: 1px dashed var(--line-washi-strong);
+      color: var(--sumi-muted);
+      font-weight: 600;
+    }
+
+    .card__right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .card__kind {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--indigo-mid);
+      letter-spacing: 0.03em;
+    }
+
+    .card__kanji {
+      font-family: var(--font-cjk);
+      font-size: 0.74rem;
+      color: var(--sumi-faint);
+      border-left: 1px solid var(--line-washi-strong);
+      padding-left: 0.4rem;
+    }
+
+    /* Card Hook — Primary Anchor */
+    .card__hook {
+      font-family: var(--font-serif);
+      font-size: clamp(1.14rem, 4.1vw, 1.32rem);
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0 0 0.52rem;
+      color: var(--sumi);
+    }
+
+    .card--top .card__hook {
+      font-size: clamp(1.22rem, 4.4vw, 1.42rem);
+      color: var(--indigo-night);
+    }
+
+    /* Summary */
+    .card__summary {
+      margin: 0 0 0.56rem;
+      font-size: 0.92rem;
+      line-height: 1.68;
+      color: var(--sumi-body);
+    }
+
+    /* Curator One-Line Comment */
+    .card__note {
+      margin: 0 0 0.65rem;
+      padding-left: 0.72rem;
+      border-left: 2.5px solid var(--vermilion-border);
+      font-size: 0.85rem;
+      font-style: italic;
+      line-height: 1.58;
+      color: var(--sumi-muted);
+    }
+
+    /* Cultural Context Note for Overseas Readers */
+    .card__context {
+      margin: 0 0 0.78rem;
+      padding: 0.48rem 0.7rem;
+      background: var(--indigo-tint);
+      border-left: 2.5px solid var(--indigo);
+      font-size: 0.81rem;
+      line-height: 1.55;
+      color: var(--indigo-deep);
+    }
+
+    .card__context strong {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--vermilion-deep);
+      margin-right: 0.35rem;
+    }
+
+    /* Source Footer */
+    .card__foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.58rem;
+      border-top: 1px solid var(--line-washi);
+      font-size: 0.78rem;
+    }
+
+    .card__author {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--sumi-faint);
+      overflow-wrap: anywhere;
+    }
+
+    .card__source {
+      font-weight: 700;
+      color: var(--indigo);
+      text-decoration: underline;
+      text-decoration-color: var(--indigo-border);
+      text-underline-offset: 3px;
+      white-space: nowrap;
+      transition: color 140ms ease, text-decoration-color 140ms ease;
+    }
+
+    .card__source:hover {
+      color: var(--vermilion);
+      text-decoration-color: var(--vermilion);
+    }
+
+    /* =========================================================
+       SUMI BRUSH & FUSUMA BRIDGE INTO SHORT STORY 『おくちゃん』
+       ========================================================= */
+    .ink-to-night {
+      display: block;
+      width: 100%;
+      line-height: 0;
+      background: #d3c8b1;
+      margin-bottom: -1px;
+    }
+    .ink-to-night svg {
+      display: block;
+      width: 100%;
+      height: 44px;
+    }
+
+    .story-section {
+      position: relative;
+      padding: 1.8rem 0 3.6rem;
+      color: var(--ivory);
+      background-color: var(--indigo-night);
+      background-image:
+        radial-gradient(ellipse 75% 35% at 50% 0%, rgba(184, 41, 30, 0.14) 0%, transparent 65%),
+        linear-gradient(180deg, #0d1624 0%, #09101b 100%);
+      scroll-margin-top: 58px;
+    }
+
+    .story-bridge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0.4rem 0 1.75rem;
+      text-align: center;
+    }
+
+    .story-bridge__slit {
+      width: 170px;
+      margin-bottom: 0.85rem;
+    }
+
+    .story-bridge__slit svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .story-bridge__en {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #ff847a;
+      margin: 0 0 0.28rem;
+    }
+
+    .story-bridge__tc {
+      font-family: var(--font-cjk);
+      font-size: 0.88rem;
+      letter-spacing: 0.14em;
+      color: var(--ivory-muted);
+      margin: 0;
+    }
+
+    /* Short Story Card — Nocturnal Indigo Dossier */
+    .story-paper [hidden] {
+      display: none !important;
+    }
+
+    .story-paper {
+      position: relative;
+      background:
+        radial-gradient(ellipse 85% 22% at 50% 0%, rgba(184, 41, 30, 0.14) 0%, transparent 70%),
+        linear-gradient(180deg, #132134 0%, #101b2b 100%);
+      border: 1px solid var(--line-indigo-strong);
+      border-top: 4px solid var(--vermilion);
+      padding: 2rem clamp(1.2rem, 5vw, 2.75rem) 2.2rem;
+      box-shadow:
+        0 20px 48px rgba(3, 7, 13, 0.7),
+        inset 0 0 42px rgba(5, 10, 18, 0.48);
+    }
+
+    .story-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line-indigo);
+    }
+
+    .story-header__main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .story-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #ff857b;
+      margin-bottom: 0.55rem;
+    }
+
+    .story-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.95rem, 7vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.04em;
+      margin: 0 0 0.4rem;
+      color: var(--ivory);
+    }
+
+    .story-title__sub {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.75rem;
+      font-family: var(--font-cjk);
+      font-size: 0.96rem;
+      letter-spacing: 0.12em;
+      color: var(--ivory-body);
+      margin: 0 0 0.95rem;
+    }
+
+    .story-title__jp-tag {
+      color: var(--ivory-muted);
+      font-size: 0.88rem;
+    }
+
+    .story-header__vertical {
+      writing-mode: vertical-rl;
+      -webkit-writing-mode: vertical-rl;
+      font-family: var(--font-cjk);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      color: #f4d6d2;
+      padding: 0.45rem 0.38rem;
+      border: 1px solid rgba(220, 67, 54, 0.45);
+      background: rgba(184, 41, 30, 0.14);
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .story-ruler {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0 0 0.95rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.09em;
+      color: #ff857b;
+    }
+
+    .story-ruler__line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--vermilion-bright), rgba(220, 67, 54, 0.16));
+    }
+
+    .story-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem;
+      font-size: 0.78rem;
+      color: var(--ivory-muted);
+    }
+
+    /* Opening Hook — Star of the Story Card */
+    .story-opening {
+      font-family: var(--font-serif);
+      font-size: clamp(1.24rem, 4.4vw, 1.54rem);
+      font-weight: 700;
+      line-height: 1.48;
+      color: #faf4e8;
+      margin: 0 0 0.45rem;
+      padding: 0.5rem 0 0.5rem 1.05rem;
+      border-left: 3.5px solid var(--vermilion-bright);
+      background: linear-gradient(90deg, rgba(184, 41, 30, 0.16) 0%, transparent 78%);
+    }
+
+    .story-opening__bilingual {
+      margin: 0 0 1.25rem;
+      padding-left: 1.15rem;
+      font-family: var(--font-cjk);
+      font-size: 0.85rem;
+      letter-spacing: 0.09em;
+      color: var(--ivory-muted);
+    }
+
+    /* Folded Preview Area */
+    .story-preview__tease {
+      margin: 0 0 1.4rem;
+      font-size: 0.94rem;
+      line-height: 1.75;
+      color: var(--ivory-body);
+    }
+
+    .story-preview__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.7rem 1rem;
+    }
+
+    .story-read-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 48px;
+      padding: 0.72rem 1.4rem;
+      font-family: var(--font-sans);
+      font-size: 0.91rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+      background: linear-gradient(180deg, #c93326 0%, #962016 100%);
+      border: 1px solid #eb5e52;
+      box-shadow: 0 6px 20px rgba(184, 41, 30, 0.34);
+      cursor: pointer;
+      transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    }
+
+    .story-read-btn:hover {
+      background: linear-gradient(180deg, #dc3d30 0%, #a8251a 100%);
+      box-shadow: 0 8px 24px rgba(220, 67, 54, 0.44);
+      transform: translateY(-1px);
+    }
+
+    .story-preview__hint {
+      font-size: 0.8rem;
+      color: var(--ivory-muted);
+    }
+
+    /* Expanded Synopsis Panel */
+    .story-panel {
+      border-top: 1px dashed var(--line-indigo-strong);
+      padding-top: 1.45rem;
+      margin-top: 0.35rem;
+    }
+
+    .story-synopsis p {
+      margin: 0 0 1.05rem;
+      font-size: 0.96rem;
+      line-height: 1.84;
+      color: var(--ivory-body);
+    }
+
+    .story-synopsis__tc {
+      margin: 1.25rem 0 1.35rem;
+      padding: 0.85rem 1rem;
+      background: rgba(9, 15, 25, 0.55);
+      border: 1px solid var(--line-indigo);
+      border-left: 3px solid var(--vermilion-bright);
+      font-family: var(--font-cjk);
+      font-size: 0.88rem;
+      line-height: 1.82;
+      color: var(--ivory-body);
+    }
+
+    .story-synopsis__tc-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: #ff857b;
+      margin-bottom: 0.35rem;
+    }
+
+    .story-glossary {
+      margin: 0 0 1.55rem;
+      padding: 0.95rem 1.05rem;
+      background: rgba(28, 50, 79, 0.36);
+      border: 1px solid var(--line-indigo-strong);
+      font-size: 0.85rem;
+      line-height: 1.68;
+      color: var(--ivory-body);
+    }
+
+    .story-glossary__title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #ff9c94;
+      margin: 0 0 0.55rem;
+    }
+
+    .story-glossary ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .story-glossary strong {
+      color: var(--ivory);
+    }
+
+    .story-cta-box {
+      padding: 1.15rem 1.15rem;
+      background: rgba(9, 15, 25, 0.72);
+      border: 1px solid rgba(220, 67, 54, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .story-cta-box__note {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.62;
+      color: var(--ivory-body);
+    }
+
+    .story-cta-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      align-self: flex-start;
+      padding: 0.72rem 1.3rem;
+      font-size: 0.89rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(180deg, #c93326 0%, #962016 100%);
+      border: 1px solid #eb5e52;
+      box-shadow: 0 6px 18px rgba(184, 41, 30, 0.32);
+      transition: background 150ms ease, transform 150ms ease;
+    }
+
+    .story-cta-link:hover {
+      background: linear-gradient(180deg, #dc3d30 0%, #a8251a 100%);
+      transform: translateY(-1px);
+    }
+
+    .story-end {
+      margin-top: 1.65rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--line-indigo);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--ivory-muted);
+    }
+
+    .story-close-btn {
+      appearance: none;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.38rem 0.82rem;
+      border: 1px solid var(--line-indigo-strong);
+      background: rgba(20, 34, 54, 0.85);
+      color: var(--ivory-body);
+      cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+    }
+
+    .story-close-btn:hover {
+      border-color: var(--vermilion-bright);
+      background: rgba(184, 41, 30, 0.3);
+      color: #ffffff;
+    }
+
+    .story-end__mark {
+      font-family: var(--font-cjk);
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      color: #f4d6d2;
+      border: 1px solid rgba(220, 67, 54, 0.45);
+      background: rgba(184, 41, 30, 0.2);
+      padding: 0.14rem 0.5rem;
+    }
+
+    /* =========================================================
+       MINIMAL COLOPHON FOOTER (No Memo / About Section)
+       ========================================================= */
+    .colophon {
+      padding: 1.45rem 0 2.2rem;
+      border-top: 1px solid var(--line-indigo);
+      background: #080e18;
+      color: var(--ivory-muted);
+    }
+
+    .colophon__copy {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.55rem 0.95rem;
+    }
+
+    .colophon__brand {
+      color: var(--ivory-body);
+    }
+
+    .colophon__sub {
+      font-family: var(--font-cjk);
+      color: var(--ivory-muted);
+    }
+
+    .colophon__jp-link {
+      color: #ff9c94;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .colophon__jp-link:hover {
+      color: #ffffff;
+    }
+
+    /* Back to Top Seal Button */
+    .back-top {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      width: 44px;
+      height: 44px;
+      border: 1.5px solid var(--vermilion-bright);
+      background: rgba(13, 22, 36, 0.94);
+      color: var(--ivory);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 16px rgba(7, 12, 20, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease, background-color 140ms ease, color 140ms ease;
+      z-index: 135;
+      border-radius: 2px;
+    }
+
+    .back-top.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .back-top:hover {
+      background: var(--vermilion);
+      color: #ffffff;
+    }
+
+    /* =========================================================
+       MOBILE-FIRST FINE-TUNING
+       ========================================================= */
+    @media (max-width: 780px) {
+      .hero__vertical-jp {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        padding: 0 1rem;
+      }
+
+      .brand__title {
+        font-size: 0.76rem;
+        letter-spacing: 0.04em;
+      }
+
+      .hero {
+        padding: 1.25rem 0 2.05rem;
+      }
+
+      .hero-hud {
+        font-size: 0.65rem;
+        padding: 0.32rem 0.55rem;
+      }
+
+      .teaser-box {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+        padding: 0.98rem 1rem;
+      }
+
+      .teaser-diagram {
+        width: 100%;
+        padding-left: 0;
+        padding-top: 0.8rem;
+        border-left: none;
+        border-top: 1px dashed var(--line-indigo-strong);
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+      }
+
+      .teaser-diagram svg {
+        width: 112px;
+        flex-shrink: 0;
+      }
+
+      .teaser-diagram__cap {
+        display: block;
+      }
+
+      .hero__start,
+      .story-read-btn,
+      .story-cta-link {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .chapter-head__vertical {
+        font-size: 0.74rem;
+        padding: 0.25rem 0.28rem;
+      }
+
+      .card {
+        padding: 1.05rem 1rem 0.94rem;
+      }
+
+      .card--top {
+        padding: 1.15rem 1.05rem 0.98rem;
+      }
+
+      .story-paper {
+        padding: 1.55rem 1.08rem 1.75rem;
+      }
+
+      .story-header__vertical {
+        font-size: 0.9rem;
+        padding: 0.35rem 0.3rem;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- Subtle Washi Kozo Fiber Texture Overlay -->
+  <div class="washi-grain" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#item-01">Skip to Entry #01</a>
+
+  <div class="progress-bar" aria-hidden="true">
+    <div class="progress-bar__fill" id="progressFill"></div>
+  </div>
+
+  <!-- Minimal Indigo Sticky Top Bar -->
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#top">
+        <span class="brand__seal" aria-hidden="true">綻</span>
+        <span class="brand__title">THINGS THAT SHOULD NOT BE THERE</span>
+      </a>
+      <a class="topbar__jump" href="#story-01">Oku-chan ↓</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO — Moonlit Indigo Threshold & Trilingual Identity
+         ========================================================= -->
+    <section class="hero" aria-label="Introduction">
+      <!-- Vertical Japanese Atmosphere Accent -->
+      <div class="hero__vertical-jp" aria-hidden="true" lang="ja">日常の綻び　見知らぬ気配　海外版壱</div>
+
+      <div class="wrap">
+        <div class="hero-hud" aria-label="Archive Telemetry">
+          <span class="hero-hud__status">
+            <span class="hero-hud__dot" aria-hidden="true"></span>
+            <span>ARCHIVE 01 // JAPANESE HORROR</span>
+          </span>
+          <span class="hero-hud__tc" lang="zh-Hant">日本怪談精選 18 則 ＋ 原創短篇導讀</span>
+        </div>
+
+        <div class="hero-masthead">
+          <h1 class="hero-title">THINGS THAT SHOULD NOT BE THERE</h1>
+          <div class="hero-subtitles">
+            <span class="hero-subtitles__tc" lang="zh-Hant">不該存在的東西</span>
+            <span class="hero-subtitles__sep" aria-hidden="true">◆</span>
+            <span class="hero-subtitles__jp" lang="ja">綻びの収集箱</span>
+          </div>
+        </div>
+
+        <!-- Key Visual: Nested Cracked Wooden Box -->
+        <figure class="hero-visual">
+          <div class="hero-visual__frame">
+            <img
+              class="hero-visual__img"
+              src="thumbnail.jpg"
+              alt="THINGS THAT SHOULD NOT BE THERE — 不該存在的東西 — 綻びの収集箱. Nested cracked wooden boxes inside a dark Japanese tatami room."
+              width="2048"
+              height="1152"
+              fetchpriority="high"
+              decoding="async"
+            >
+          </div>
+          <figcaption class="hero-visual__cap">
+            <span>BOX-01 // TATAMI ROOM SPECIMEN</span>
+            <span class="hero-visual__cap-alert">● PRESENCE DETECTED</span>
+          </figcaption>
+        </figure>
+
+        <p class="hero__catch">
+          One <span class="hero__catch-accent">quiet crack</span> hidden inside ordinary Japanese daily life.
+        </p>
+        <p class="hero__catch-tc" lang="zh-Hant">在再熟悉不過的日本日常裡，靜靜混入了一道不該存在的裂縫。</p>
+
+        <p class="hero__lead">
+          From 260,000-like viral clips and unsettling spirit photos to real-life <em>kaidan</em> whispered by only a few dozen people on Japanese social media. Scroll straight down from Japan's most talked-about scares to its quietest midnight encounters—ending at the sliding doors of our original short story, <em>Oku-chan</em>.
+        </p>
+
+        <div class="teaser-box" aria-label="Highlights inside this archive">
+          <div>
+            <p class="teaser-box__label">INSIDE THIS BOX // 本期收錄亮點</p>
+            <ul class="teaser-list">
+              <li>
+                <span class="teaser-tag">260K</span>
+                <span>A dark living room at night—where nothing is supposed to be</span>
+              </li>
+              <li>
+                <span class="teaser-tag">29K</span>
+                <span>A beloved teacher's catchphrase turns chilling after his arrest</span>
+              </li>
+              <li>
+                <span class="teaser-tag teaser-tag--vermilion">STORY</span>
+                <span>"The closet was only 78 centimeters deep."</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="teaser-diagram" aria-hidden="true">
+            <svg viewBox="0 0 126 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="planBlur" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="3"/>
+                </filter>
+              </defs>
+              <!-- Japanese Washitsu Floorplan: Tatami Room / Oshiire Closet / Sealed Void -->
+              <rect x="4" y="8" width="118" height="80" stroke="#6c85a3" stroke-width="1.2" fill="#0d1726"/>
+              <!-- Tatami room -->
+              <text x="11" y="45" fill="#a6a092" font-size="7.5" font-family="monospace">TATAMI</text>
+              <text x="15" y="57" fill="#7c8ea6" font-size="8" font-family="serif">和室</text>
+              <!-- Oshiire closet -->
+              <rect x="58" y="8" width="28" height="80" stroke="#c8c0b0" stroke-width="1.2" fill="#16253b"/>
+              <line x1="58" y1="8" x2="86" y2="88" stroke="#375072" stroke-width="0.9"/>
+              <text x="64" y="49" fill="#f3ecdd" font-size="8" font-family="serif">押入</text>
+              <!-- Unlabeled void behind closet -->
+              <rect x="86" y="8" width="36" height="80" stroke="#dc4336" stroke-width="1.3" fill="#2a151b"/>
+              <ellipse cx="104" cy="46" rx="10" ry="15" fill="#dc4336" opacity="0.26" filter="url(#planBlur)"/>
+              <line x1="90" y1="14" x2="118" y2="38" stroke="#a62b22" stroke-width="0.9"/>
+              <line x1="90" y1="30" x2="118" y2="54" stroke="#a62b22" stroke-width="0.9"/>
+              <line x1="90" y1="46" x2="118" y2="70" stroke="#a62b22" stroke-width="0.9"/>
+              <line x1="90" y1="62" x2="118" y2="84" stroke="#a62b22" stroke-width="0.9"/>
+              <!-- 78cm measurement line -->
+              <line x1="58" y1="77" x2="86" y2="77" stroke="#ff6d61" stroke-width="1.4"/>
+              <line x1="58" y1="73" x2="58" y2="81" stroke="#ff6d61" stroke-width="1.4"/>
+              <line x1="86" y1="73" x2="86" y2="81" stroke="#ff6d61" stroke-width="1.4"/>
+              <text x="60" y="72" fill="#ff857b" font-size="7.8" font-family="monospace" font-weight="700">78cm</text>
+            </svg>
+            <span class="teaser-diagram__cap">An unlabeled void behind the tatami closet. See the story preview below.</span>
+          </div>
+        </div>
+
+        <div class="hero__actions">
+          <a class="hero__start" href="#item-01">Start from Entry #01 (260K likes) ↓</a>
+          <span class="hero__hint">18 curated Japanese finds + story preview · One-path scroll</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sumi Brush Stroke Transition: Nocturnal Indigo -> Aged Washi Paper -->
+    <div class="ink-transition" aria-hidden="true">
+      <svg viewBox="0 0 1200 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,0 L1200,0 L1200,12 C1090,26 990,8 870,22 C740,36 640,14 520,24 C390,34 290,10 170,22 C95,30 40,18 0,24 Z" fill="#0e1828"/>
+        <path d="M0,24 C65,16 140,31 230,22 C350,11 450,32 585,20 C720,9 820,33 960,18 C1055,8 1135,23 1200,14 L1200,17 C1135,26 1055,11 960,21 C820,36 720,12 585,23 C450,35 350,14 230,25 C140,34 65,19 0,27 Z" fill="#b8291e" opacity="0.62"/>
+      </svg>
+    </div>
+
+    <!-- =========================================================
+         PART 01 — VIRAL TERRORS (5 Entries: 16K–260K Likes)
+         Motif: Vermilion Torii Gate in Sumi Mist
+         ========================================================= -->
+    <section class="chapter" id="item-01" aria-labelledby="ch1-title">
+      <div class="wrap">
+        <!-- Inline SVG Motif Strip: Vermilion Torii Gate & Sumi Mist -->
+        <div class="motif-strip" aria-hidden="true">
+          <svg viewBox="0 0 640 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="toriiSky" x1="0" y1="0" x2="640" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#111e30"/>
+                <stop offset="50%" stop-color="#1c314d"/>
+                <stop offset="100%" stop-color="#111e30"/>
+              </linearGradient>
+              <filter id="mistBlur" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="4"/>
+              </filter>
+            </defs>
+            <rect width="640" height="58" fill="url(#toriiSky)"/>
+            <!-- Moon & drifting sumi mist -->
+            <circle cx="515" cy="22" r="14" fill="#f3ecdd" opacity="0.16"/>
+            <ellipse cx="470" cy="48" rx="110" ry="12" fill="#ece4d4" opacity="0.09" filter="url(#mistBlur)"/>
+            <!-- Torii Gate Silhouette in Vermilion -->
+            <g transform="translate(476, 8)">
+              <path d="M2 7 Q38 11 74 7 L72 12 Q38 15 4 12 Z" fill="#c93326"/>
+              <rect x="9" y="18" width="58" height="4" fill="#b8291e"/>
+              <rect x="35" y="12" width="6" height="8" fill="#861b13"/>
+              <rect x="17" y="12" width="6" height="38" fill="#b8291e"/>
+              <rect x="53" y="12" width="6" height="38" fill="#b8291e"/>
+              <!-- Dark shadow standing inside the torii -->
+              <ellipse cx="38" cy="36" rx="5" ry="11" fill="#080e18" opacity="0.72" filter="url(#mistBlur)"/>
+            </g>
+            <!-- Sumi ink horizontal brush accent -->
+            <path d="M18 44 Q180 41 360 44" stroke="#b8291e" stroke-width="1.2" opacity="0.55"/>
+            <text x="18" y="25" fill="#f3ecdd" font-family="monospace" font-size="10.5" letter-spacing="1.5" opacity="0.88">PART 01 // THRESHOLD OF THE VIRAL</text>
+            <text x="18" y="39" fill="#a6a092" font-family="serif" font-size="9.5" letter-spacing="2" opacity="0.8">鳥居の向こう・万響の記録</text>
+          </svg>
+        </div>
+
+        <header class="chapter-head">
+          <div class="chapter-head__main">
+            <span class="chapter-head__num">PART 01 / 05 ENTRIES // 16K–260K LIKES</span>
+            <h2 class="chapter-head__title" id="ch1-title">Start Here: Japan's Most Viral Chills</h2>
+            <p class="chapter-head__tc" lang="zh-Hant">從這裡開始：引爆萬人討論的日本驚悚精選</p>
+            <p class="chapter-head__sub">The short reels and horror manga that stopped tens of thousands of thumbs across Japanese social feeds.</p>
+          </div>
+          <span class="chapter-head__vertical" aria-hidden="true" lang="ja">壱・万響</span>
+        </header>
+
+        <div class="feed">
+          <!-- 01 -->
+          <article class="card card--top">
+            <div class="card__top">
+              <div class="card__left">
+                <span class="card__index">01</span>
+                <span class="card__likes">260K likes</span>
+              </div>
+              <div class="card__right">
+                <span class="card__kind">Instagram Reel</span>
+                <span class="card__kanji" aria-hidden="true" lang="ja">影</span>
+              </div>
+            </div>
+            <h3 class="card__hook">Your own living room at night—where the empty dark is the scariest thing in the frame.</h3>
+            <p class="card__summary">A short horror clip drifting quietly from an ordinary living room into a dimly lit kitchen after dark. The highest-engagement find in our entire archive.</p>
+            <p class="card__note">No monologue, no cheap theatrics—just the familiar hush of an unlit home turned quietly hostile.</p>
+            <div class="card__foot">
+              <span class="card__author">@sofyank96</span>
+              <a class="card__source" href="https://www.instagram.com/reel/DQtxI7okizS/" target="_blank" rel="noopener noreferrer">View on Instagram ↗</a>
+            </div>
+          </article>
+
+          <!-- 02 -->
+          <article class="card card--top">
+            <div class="card__top">
+              <div class="card__left">
+                <span class="card__index">02</span>
+                <span class="card__likes">110K likes</span>
+              </div>
+              <div class="card__right">
+                <span class="card__kind">Instagram Reel</span>
+                <span class="card__kanji" aria-hidden="true" lang="ja">肖</span>
+              </div>
+            </div>
+            <h3 class="card__hook">Forced to stare at a still portrait that should never move.</h3>
+            <p class="card__summary">A slow, relentless zoom toward a framed portrait resting on a quiet shelf—stripped down to a single unbroken gaze.</p>
+            <p class="card__note">The dread isn't in what happens; it's the certainty that the face will shift the exact split second you blink.</p>
+            <div class="card__foot">
+              <span class="card__author">@yamachan_sekai777</span>
+              <a class="card__source" href="https://www.instagram.com/reel/DT9ppkSEcvf/" target="_blank" rel="noopener noreferrer">View on Instagram ↗</a>
+            </div>
+          </article>
+
+          <!-- 03 -->
+          <article class="card card--top">
+            <div class="card__top">
+              <div class="card__left">
+                <span class="card__index">03</span>
+                <span class="card__likes">45K likes</span>
+              </div>
+              <div class="card__right">
+                <span class="card__kind">Instagram Reel</span>
+                <span class="card__kanji" aria-hidden="true" lang="ja">監</span>
+              </div>
+            </div>
+            <h3 class="card__hook">Nine split screens—and no way to know which pane to watch.</h3>
+            <p class="card__summary">A 3×3 compilation reel playing nine unsettling clips simultaneously, dividing your attention until something slips past the corner of your eye.</p>
+            <p class="card__note">It recreates the cold, lonely helplessness of watching a late-night security monitor by yourself.</p>
+            <div class="card__foot">
+              <span class="card__author">@yamachan_sekai777</span>
+              <a class="card__source" href="https://www.instagram.com/reel/DTBu4vWE7-m/" target="_blank" rel="noopener noreferrer">View on Instagram ↗</a>
+            </div>
+          </article>
+
+          <!-- 04 -->
+          <article class="card">
+            <div class="card__top">
+              <div class="card__left">
+                <span class="card__index">04</span>
+                <span class="card__likes">29K likes</span>
+              </div>
+              <div class="card__right">
+                <span class="card__kind">Instagram Manga</span>
+                <span class="card__kanji" aria-hidden="true" lang="ja">人</span>
+              </div>
+            </div>
+            <h3 class="card__hook">A popular teacher's favorite joke—"Nagasu zo"—turns sickening after his arrest hits the news.</h3>
+            <p class="card__summary">From the viral series "Slightly Scary Stories #300": a carousel manga recounting how a beloved junior-high teacher's catchphrase retroactively flips meaning when he is arrested for secret filming.</p>
+            <p class="card__note">Not a single ghost appears—only the icy shock of a warm childhood memory rewriting itself overnight.</p>
+            <p class="card__context"><strong>Cultural Note:</strong> In Japan, real-life human horror is its own huge genre called <em>hitokowa</em> (ヒトコワ, "scary people"). The verb <em>nagasu</em> can casually mean "let it go / flush it," or sinisterly mean "leak it online."</p>
+            <div class="card__foot">
+              <span class="card__author">@siroyagishugo</span>
+              <a class="card__source" href="https://www.instagram.com/p/DLmYvYgTWKV/" target="_blank" rel="noopener noreferrer">View on Instagram ↗</a>
+            </div>
+          </article>
+
+          <!-- 05 -->
+          <article class="card">
+            <div class="card__top">
+              <div class="card__left">
+                <span class="card__index">05</span>
+                <span class="card__likes">16K likes</span>
+              </div>
+              <div class="card__right">
+                <span class="card__kind">Instagram Manga</span>
+                <span class="card__kanji" aria-hidden="true" lang="ja">扉</span>
+              </div>
+            </div>
+            <h3 class="card__hook">After a death in the family, the front-door chime starts ringing past midnight.</h3>
+            <p class="card__summary">Part 2 of "Follower's Chilling Story: The Midnight Chime"—a swipe-through manga adapting a reader's account of unexplained late-night rings at the entrance after losing a relative.</p>
+            <p class="card__note">Every ordinary chime makes your thumb hesitate before swiping to the next panel.</p>
+            <p class="card__context"><strong>Cultural Note:</strong> Japanese homes separate outside and inside at the <em>genkan</em> (玄関) entryway, and traditional mourning folklore holds that a departed spirit lingers near familiar places for 49 days (<em>shijūkunichi</em>).</p>
+            <div class="card__foot">
+              <span class="card__author">@shibatamaa</span>
+              <a class="card__source" href="https://www.instagram.com/p/DXRW-zqkpn3/" target="_blank" rel="noopener noreferrer">View on Instagram ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PART 02 — UNCANNY DAILY LIFE (8 Entries: 1.1K–8.1K Likes)
+         Motif: Shoji Paper Lattice Screen with Faint Silhouette Behind
+         ========================================================= -->
+    <section class="chapter chapter--mid" aria-labelledby="ch2-title">
+      <div class="wrap">
+        <!-- Inline SVG Motif Strip: Shoji Lattice Screen with Shadow Behind Paper -->
+        <div class="motif-strip" aria-hidden="true">
+          <svg viewBox="0 0 640 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="shojiShadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="4.5"/>
+              </filter>
+            </defs>
+            <!-- Left dark indigo info block -->
+            <rect width="380" height="58" fill="#132236"/>
+            <!-- Right glowing translucent shoji screen panes -->
+            <rect x="380" y="0" width="260" height="58" fill="#ded4c0"/>
+            <!-- Faint eerie figure silhouette standing behind the shoji paper -->
+            <ellipse cx="520" cy="24" rx="13" ry="15" fill="#182230" opacity="0.48" filter="url(#shojiShadow)"/>
+            <ellipse cx="520" cy="54" rx="28" ry="20" fill="#182230" opacity="0.45" filter="url(#shojiShadow)"/>
+            <!-- Wooden kumiko shoji lattice bars -->
+            <g stroke="#2a221c" stroke-width="2.2">
+              <line x1="380" y1="0" x2="380" y2="58"/>
+              <line x1="432" y1="0" x2="432" y2="58"/>
+              <line x1="484" y1="0" x2="484" y2="58"/>
+              <line x1="536" y1="0" x2="536" y2="58"/>
+              <line x1="588" y1="0" x2="588" y2="58"/>
+              <line x1="380" y1="19" x2="640" y2="19"/>
+              <line x1="380" y1="39" x2="640" y2="39"/>
+            </g>
+            <!-- Vermilion seal hairline -->
+            <rect x="377" y="0" width="3" height="58" fill="#b8291e"/>
+            <text x="18" y="25" fill="#f3ecdd" font-family="monospace" font-size="10.5" letter-spacing="1.5" opacity="0.88">PART 02 // BEHIND THE SHOJI</text>
+            <text x="18" y="39" fill="#a6a092" font-family="serif" font-size="9.5" letter-spacing="2" opacity="0.8">障子越しの影・日常の異変</text>
+          </svg>
+        </div>
+
+        <header class="chapter-head">
+          <div class="chapter-head__main">
+            <span class="chapter-head__num">PART 02 / 08 ENTRIES // 1.1K–8.1K LIKES</span>
+            <h2 class="chapter-head__title" id="ch2-title">Slow-Burn Dread in Everyday Japan</h2>
+            <p class="chapter-head__tc" lang="zh-Hant">滲入日常的詭異：從心靈照片、寺院道歉到不存在的零樓</p>
+            <p class="chapter-head__sub">Spirit photos dissected by hundreds, an official temple apology, impossible elevator floors, and cult net-<em>kaidan</em>.</p>
+          </div>
+          <span class="chapter-head__vertical" aria-hidden="true" lang="ja">弐・日常</span>
+        </header>
+
+        <div class="feed">
+          <!-- 06 -->
+          <article class="card">
+            <div class="card__top">
+              <div class="card__left">
+                <span class="card__index">06</span>
+                <span class="card__likes card__likes--mid">8.1K likes</span>
+              </div>
+              <div class="card__right">
+                <span class="card__kind">Instagram Reel</span>
+                <span class="card__kanji" aria-hidden="true" lang="ja">手</span>
+              </div>
+            </div>
+            <h3 class="card__hook">"The Hand That Beckons to Death"—the unmistakable chill of classic Japanese TV ghost specials.</h3>
+            <p class="card__summary">A short horror reel revisiting a segment titled "The Hand That Beckons to Death" from the Japanese paranormal broadcast series <em>Saikyō Eizō Nonstop 4</em>.</p>
+            <p class="card__note">Even compressed into a vertical mobile clip, the grainy dread of late-night broadcast TV horror hasn't lost its bite.</p>
+            <p class="card__context"><strong>Cultural Note:</strong> Summer in Japan is ghost-story season—networks traditionally air <em>shinrei tokuban</em> (心霊特番), television specials packed with viewer-submitted haunted footage meant to "cool you down" in the August heat.</p>
+            <div class="card__foot">
+              <span class="card__author">@minatohorrorlove</span>
+              <a class="card__source" href="https://www.instagram.com/reel/DNfdCCUxwi9/" target="_blank" rel="noopener noreferrer">View on Instagram ↗</a>
+            </div>
+          </article>
+
+          <!-- 07 -->
+          <article class="card">
+            <div class="card__top">
+              <div class="card__left">
+                <span class="card__index">07</span>
+                <span class="card__likes card__likes--mid">7,901 likes</span>
+              </div>
+              <div class="card__right">
+                <span class="card__kind">X Spirit Photo</span>
+                <span class="card__kanji" aria-hidden="true" lang="ja">写</span>
+              </div>
+            </div>
+            <h3 class="card__hook">An ordinary snapshot of a bedroom catches something uninvited—and triggers 800 replies.</h3>
+            <p class="card__summary">A user shares a casual photo taken inside their own room with an inexplicable shape caught in the frame, sparking an intense wave of 800 crowdsourced inspections.</p>
+            <p class="card__note">The lived-in clutter is what makes you keep zooming in: nothing about the room looks staged.</p>
+            <p class="card__context"><strong>Cultural Note:</strong> Japan has a decades-long obsession with <em>shinrei shashin</em> (心霊写真, spirit photography), where ordinary everyday snapshots are scrutinized pixel by pixel for faces or hands that shouldn't be there.</p>
+            <div class="card__foot">
+              <span class="card__author">@komai4359</span>
+              <a class="card__source" href="https://x.com/komai4359/status/1999366912866943273" target="_blank" rel="noopener noreferrer">View on X ↗</a>
+            </div>
+          </article>
+
+          <!-- 08 -->
+          <article class="card">
+            <div class="card__top">
+              <div class="card__left">
+                <span class="card__index">08</span>
+                <span class="card__likes card__likes--mid">5.3K likes</span>
+              </div>
+              <div class="card__right">
+                <span class="card__kind">Instagram Reel</span>
+                <span class="card__kanji" aria-hidden="true" lang="ja">峠</span>
+              </div>
+            </div>
+            <h3 class="card__hook">Livestreaming alone on a mountain pass at night—until a viewer sends a screenshot of who was right behind him.</h3>
+            <p class="card__summary">A traveler walking solo across a dark mountain pass during a live broadcast recounts receiving a viewer's screenshot showing a distinct human silhouette trailing behind him.</p>
+            <p class="card__note">His own memory insists he was completely alone; the livestream archive says otherwise.</p>
+            <p class="card__context"><strong>Cultural Note:</strong> Mountain passes (<em>tōge</em>, 峠) are classic boundaries in Japanese folklore—winding, unlit roads far from towns where travelers historically placed small stone guardians to ward off wandering spirits.</p>
+            <div class="card__foot">
+              <span class="card__author">@abeyo_suke</span>
+              <a class="card__source" href="https://www.instagram.com/reel/DbUzx-hRwX8/" target="_blank" rel="noopener noreferrer">View on Instagram ↗</a>
+            </div>
+          </article>
+
+          <!-- 09 -->
+          <article class="card">
+            <div class="card__top">
+              <div class="card__left">
+                <span class="card__index">09</span>
+                <span class="card__likes card__likes--mid">4,785 likes</span>
+              </div>
+              <div class="card__right">
+                <span class="card__kind">X Official Post</span>
+                <span class="card__kanji" aria-hidden="true" lang="ja">寺</span>
+              </div>
+            </div>
+            <h3 class="card__hook">A Buddhist temple's official account issues a polite public apology—over a human shadow in a restroom photo.</h3>
+            <p class="card__summary">An official statement posted by Tsukinowa-dera Temple addressing and apologizing for an alarming human-like figure captured in a photo of the worshippers' restroom.</p>
+            <p class="card__note">Nothing makes the uncanny feel more real than formal, ultra-polite Japanese institutional language trying to explain it.</p>
+            <p class="card__context"><strong>Cultural Note:</strong> Many historic Japanese Buddhist temples run earnest, everyday official X accounts for visitors—making a deadpan public apology about a "human shadow" uniquely surreal.</p>
+            <div class="card__foot">
+              <span class="card__author">@tukinowadera</span>
+              <a class="card__source" href="https://x.com/tukinowadera/status/2078091413640876414" target="_blank" rel="noopener noreferrer">View on X ↗</a>
+            </div>
+          </article>
+
+          <!-- 10 -->
+          <article class="card">
+            <div class="card__top">
+              <div class="card__left">
+                <span class="card__index">10</span>
+                <span class="card__likes card__likes--mid">2.7K likes</span>
+              </div>
+              <div class="card__right">
+                <span class="card__kind">Instagram Kaidan</span>
+                <span class="card__kanji" aria-hidden="true" lang="ja">階</span>
+              </div>
+            </div>
+            <h3 class="card__hook">An impossible "Floor 0," an old woman who refuses to board—and an elevator that works fine days later.</h3>
+            <p class="card__summary">A delivery worker recalls an aging apartment building where the lift stopped at every floor, flashed a nonexistent "0F," and opened onto a silent elderly woman who simply stared—only to behave normally on his next visit.</p>
+            <p class="card__note">The chill lingers because normalcy snaps right back into place, leaving no proof the glitch ever happened.</p>
+            <p class="card__context"><strong>Cultural Note:</strong> Unlike Europe, Japan always labels the ground floor <strong>1F</strong> (with basements marked B1)—so a "0" display inside an aging concrete <em>manshon</em> apartment block is immediately impossible.</p>
+            <div class="card__foot">
+              <span class="card__author">@abeyo_suke</span>
+              <a class="card__source" href="https://www.instagram.com/reel/DbhFgQYhDVQ/" target="_blank" rel="noopener noreferrer">View on Instagram ↗</a>
+            </div>
+          </article>
+
+          <!-- 11 -->
+          <article class="card">
+            <div class="card__top">
+              <div class="card__left">
+                <span class="card__index">11</span>
+                <span class="card__likes card__likes--mid">2.4K likes</span>
+              </div>
+              <div class="card__right">
+                <span class="card__kind">Threads Account</span>
+                <span class="card__kanji" aria-hidden="true" lang="ja">昼</span>
+              </div>
+            </div>
+            <h3 class="card__hook">In a bright daytime supermarket, a stranger grabs her arm claiming she's his wife—and even the staff hesitate.</h3>
+            <p class="card__summary">A firsthand Threads account of shopping on a weekend when a total stranger approached, seized the narrator's arm as if she were his wife, and calmly insisted to store employees that they were family.</p>
+            <p class="card__note">Fluorescent daylight and a crowd offer zero safety when a calm, confident lie makes bystanders doubt who to believe.</p>
+            <p class="card__context"><strong>Cultural Note:</strong> Another chilling facet of Japanese <em>hitokowa</em>: in a polite, conflict-averse society, an attacker who stays eerily composed can paralyze bystanders from intervening.</p>
+            <div class="card__foot">
+              <span class="card__author">@kaikowa.581</span>
+              <a class="card__source" href="https://www.threads.com/@kaikowa.581/post/Dfywriwk4cn" target="_blank" rel="noopener noreferrer">View on Threads ↗</a>
+            </div>
+          </article>
+
+          <!-- 12 -->
+          <article class="card">
+            <div class="card__top">
+              <div class="card__left">
+                <span class="card__index">12</span>
+                <span class="card__likes card__likes--mid">1,488 likes</span>
+              </div>
+              <div class="card__right">
+                <span class="card__kind">X Manga</span>
+                <span class="card__kanji" aria-hidden="true" lang="ja">禍</span>
+              </div>
+            </div>
+            <h3 class="card__hook">The chilling opening of "Kazoku no Ie," drawn from Japan's cult net-kaidan broadcast <em>Magabanashi</em>.</h3>
+            <p class="card__summary">A fan-drawn manga adaptation capturing the deeply unsettling opening sequence of the renowned episode "Kazoku no Ie" ("The Family's House") from the internet ghost-story stream <em>Magabanashi</em>.</p>
+            <p class="card__note">Translating an oral ghost story into stark black-and-white panels drops the temperature from the very first frame.</p>
+            <p class="card__context"><strong>Cultural Note:</strong> <em>Magabanashi</em> (禍話) is a beloved Japanese late-night TwitCasting ghost-story radio show famous for encouraging listeners to freely rewrite and illustrate its tales across the web.</p>
+            <div class="card__foot">
+              <span class="card__author">@kowainotsukko</span>
+              <a class="card__source" href="https://x.com/kowainotsukko/status/1781318184198631921" target="_blank" rel="noopener noreferrer">View on X ↗</a>
+            </div>
+          </article>
+
+          <!-- 13 -->
+          <article class="card">
+            <div class="card__top">
+              <div class="card__left">
+                <span class="card__index">13</span>
+                <span class="card__likes card__likes--mid">1.1K likes</span>
+              </div>
+              <div class="card__right">
+                <span class="card__kind">Instagram Reel</span>
+                <span class="card__kanji" aria-hidden="true" lang="ja">隧</span>
+              </div>
+            </div>
+            <h3 class="card__hook">A mountain road at night. Standing just before the mouth of the tunnel is a lone woman.</h3>
+            <p class="card__summary">A brief nighttime horror reel catching the lone silhouette of a woman motionless outside the entrance of a mountain-pass tunnel.</p>
+            <p class="card__note">Headlights cutting across an old tunnel mouth is the primal image of modern Japanese horror—no explanation needed.</p>
+            <p class="card__context"><strong>Cultural Note:</strong> Abandoned or aging mountain tunnels (<em>kyū-tonneru</em>, 旧トンネル) are among Japan's most notorious urban-legend haunts, treated as modern portals between the living world and the dead.</p>
+            <div class="card__foot">
+              <span class="card__author">@occultravel666</span>
+              <a class="card__source" href="https://www.instagram.com/reel/DUw9cpLCv2e/" target="_blank" rel="noopener noreferrer">View on Instagram ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PART 03 — QUIET ENCOUNTERS (5 Entries: 29–840 Likes)
+         Motif: Parted Fusuma Sliding Doors
+         ========================================================= -->
+    <section class="chapter chapter--deep" aria-labelledby="ch3-title">
+      <div class="wrap">
+        <!-- Inline SVG Motif Strip: Parted Fusuma Sliding Doors -->
+        <div class="motif-strip" aria-hidden="true">
+          <svg viewBox="0 0 640 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="58" fill="#080e18"/>
+            <!-- Left Fusuma Door (Indigo & Washi geometric wave) -->
+            <rect x="0" y="0" width="302" height="58" fill="#182a42"/>
+            <rect x="294" y="0" width="8" height="58" fill="#0f1824"/>
+            <!-- Recessed Fusuma Hikite pull handle (left) -->
+            <rect x="278" y="21" width="7" height="16" rx="2" fill="#0c131f" stroke="#436082" stroke-width="1"/>
+            <!-- Right Fusuma Door -->
+            <rect x="338" y="0" width="302" height="58" fill="#182a42"/>
+            <rect x="338" y="0" width="8" height="58" fill="#0f1824"/>
+            <!-- Recessed Fusuma Hikite pull handle (right) -->
+            <rect x="355" y="21" width="7" height="16" rx="2" fill="#0c131f" stroke="#436082" stroke-width="1"/>
+            <!-- Dark 1cm gap with vermilion hairline -->
+            <line x1="320" y1="0" x2="320" y2="58" stroke="#dc4336" stroke-width="1" opacity="0.5"/>
+            <text x="18" y="25" fill="#f3ecdd" font-family="monospace" font-size="10.5" letter-spacing="1.5" opacity="0.86">PART 03 // PARTED FUSUMA</text>
+            <text x="18" y="39" fill="#a6a092" font-family="serif" font-size="9.5" letter-spacing="2" opacity="0.8">襖の隙間・ひそやかな怪談</text>
+            <text x="622" y="33" text-anchor="end" fill="#ff857b" font-family="monospace" font-size="9.5" letter-spacing="1">GAP: 1.0 cm</text>
+          </svg>
+        </div>
+
+        <header class="chapter-head">
+          <div class="chapter-head__main">
+            <span class="chapter-head__num">PART 03 / 05 ENTRIES // 29–840 LIKES</span>
+            <h2 class="chapter-head__title" id="ch3-title">Quiet Posts Only a Few Dozen People Saw</h2>
+            <p class="chapter-head__tc" lang="zh-Hant">寂靜而逼近的怪談：讚數極少、卻真實得令人難以忘懷</p>
+            <p class="chapter-head__sub">Unpolished, small-reach posts often feel uncomfortably close—like someone whispering from the next stall or the seat beside you.</p>
+          </div>
+          <span class="chapter-head__vertical" aria-hidden="true" lang="ja">参・深淵</span>
+        </header>
+
+        <div class="feed">
+          <!-- 14 -->
+          <article class="card card--quiet">
+            <div class="card__top">
+              <div class="card__left">
+                <span class="card__index">14</span>
+                <span class="card__likes card__likes--quiet">840 likes</span>
+              </div>
+              <div class="card__right">
+                <span class="card__kind">Threads Account</span>
+                <span class="card__kanji" aria-hidden="true" lang="ja">今</span>
+              </div>
+            </div>
+            <h3 class="card__hook">"This happened today": stepping into the restroom before work, and hearing someone enter the stall beside you.</h3>
+            <p class="card__summary">A short Threads post recounting a disturbing encounter inside a restroom just before a workday shift, triggered when someone slipped into the neighboring stall.</p>
+            <p class="card__note">Not an old legend from childhood—the timestamp "today" and the tight walls of a stall make it painfully immediate.</p>
+            <div class="card__foot">
+              <span class="card__author">@seiyaranse</span>
+              <a class="card__source" href="https://www.threads.com/@seiyaranse/post/DgNDmNWEpD1" target="_blank" rel="noopener noreferrer">View on Threads ↗</a>
+            </div>
+          </article>
+
+          <!-- 15 -->
+          <article class="card card--quiet">
+            <div class="card__top">
+              <div class="card__left">
+                <span class="card__index">15</span>
+                <span class="card__likes card__likes--quiet">360 likes</span>
+              </div>
+              <div class="card__right">
+                <span class="card__kind">Instagram Reel</span>
+                <span class="card__kanji" aria-hidden="true" lang="ja">駅</span>
+              </div>
+            </div>
+            <h3 class="card__hook">An unmanned rural train station after dark, humming under cold fluorescent tubes.</h3>
+            <p class="card__summary">An atmospheric horror reel that simply lingers on a deserted countryside station at night, letting the stillness and pale lighting do the work.</p>
+            <p class="card__note">Nothing appears to happen—and yet the emptiness feels thick enough to breathe back at you.</p>
+            <p class="card__context"><strong>Cultural Note:</strong> Scattered across rural Japan are hundreds of <em>mujin-eki</em> (無人駅)—tiny unstaffed stations with a single platform, a vending machine, and pitch-black fields beyond the light.</p>
+            <div class="card__foot">
+              <span class="card__author">@kouzoujpjp</span>
+              <a class="card__source" href="https://www.instagram.com/reel/DXkkjSXyF_g/" target="_blank" rel="noopener noreferrer">View on Instagram ↗</a>
+            </div>
+          </article>
+
+          <!-- 16 -->
+          <article class="card card--quiet">
+            <div class="card__top">
+              <div class="card__left">
+                <span class="card__index">16</span>
+                <span class="card__likes card__likes--quiet">61 likes</span>
+              </div>
+              <div class="card__right">
+                <span class="card__kind">X Audio Reading</span>
+                <span class="card__kanji" aria-hidden="true" lang="ja">辻</span>
+              </div>
+            </div>
+            <h3 class="card__hook">Something waiting where two roads meet—the "Crossroads."</h3>
+            <p class="card__summary">A brief narrated audio video recounting a brush with an unexplained presence lingering at a quiet crossroads (<em>jūjiro</em>).</p>
+            <p class="card__note">A calm, unhurried voice turns one of Japan's oldest folklore motifs into a quiet modern chill.</p>
+            <p class="card__context"><strong>Cultural Note:</strong> In Japanese folklore, crossroads (<em>tsuji</em> / <em>jūjiro</em>, 十字路) are liminal borders between worlds where spirits, curses, and wandering <em>yōkai</em> converge—once guarded by roadside <em>dōsojin</em> stone deities.</p>
+            <div class="card__foot">
+              <span class="card__author">@cochicosama</span>
+              <a class="card__source" href="https://x.com/cochicosama/status/2131222655877668960" target="_blank" rel="noopener noreferrer">View on X ↗</a>
+            </div>
+          </article>
+
+          <!-- 17 -->
+          <article class="card card--quiet">
+            <div class="card__top">
+              <div class="card__left">
+                <span class="card__index">17</span>
+                <span class="card__likes card__likes--quiet">35 likes</span>
+              </div>
+              <div class="card__right">
+                <span class="card__kind">Threads Account</span>
+                <span class="card__kanji" aria-hidden="true" lang="ja">墓</span>
+              </div>
+            </div>
+            <h3 class="card__hook">Whispering "Long time no see" at a grave—and hearing a quiet "Yeah" answer back.</h3>
+            <p class="card__summary">A spare, unadorned Threads account: while visiting a grave, the poster murmured "Long time no see" to themselves and clearly heard a soft "Un" ("Yeah") in reply.</p>
+            <p class="card__note">Zero buildup, zero dramatic twist—just a single gentle syllable that refuses to leave your ears.</p>
+            <p class="card__context"><strong>Cultural Note:</strong> During <em>hakamairi</em> (墓参り, family grave visits), it is completely normal in Japan to wash the headstone, burn incense, and speak conversationally to the deceased—never expecting an audible answer.</p>
+            <div class="card__foot">
+              <span class="card__author">@sarayoshida</span>
+              <a class="card__source" href="https://www.threads.com/@sarayoshida/post/Df30h8Ek9fa" target="_blank" rel="noopener noreferrer">View on Threads ↗</a>
+            </div>
+          </article>
+
+          <!-- 18 -->
+          <article class="card card--quiet">
+            <div class="card__top">
+              <div class="card__left">
+                <span class="card__index">18</span>
+                <span class="card__likes card__likes--quiet">29 likes</span>
+              </div>
+              <div class="card__right">
+                <span class="card__kind">Threads Account</span>
+                <span class="card__kanji" aria-hidden="true" lang="ja">席</span>
+              </div>
+            </div>
+            <h3 class="card__hook">Driving a mountain pass alone at midnight—when the empty passenger seat's seatbelt alarm chimes on.</h3>
+            <p class="card__summary">A short firsthand post from a driver crossing a dark mountain road completely alone when the front passenger seat's unbuckled-seatbelt warning suddenly began beeping.</p>
+            <p class="card__note">One mundane dashboard sensor is all it takes to announce an invisible weight sitting inches from your shoulder.</p>
+            <div class="card__foot">
+              <span class="card__author">@qumecheeee_</span>
+              <a class="card__source" href="https://www.threads.com/@qumecheeee_/post/Df84Weak73f" target="_blank" rel="noopener noreferrer">View on Threads ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sumi Brush Stroke Transition: Aged Washi -> Midnight Indigo Closet -->
+    <div class="ink-to-night" aria-hidden="true">
+      <svg viewBox="0 0 1200 44" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,26 C110,12 220,34 360,18 C500,4 610,30 760,16 C910,4 1040,28 1200,14 L1200,44 L0,44 Z" fill="#0d1624"/>
+        <path d="M0,23 C110,9 220,31 360,15 C500,1 610,27 760,13 C910,1 1040,25 1200,11 L1200,15 C1040,29 910,5 760,17 C610,31 500,5 360,19 C220,35 110,13 0,27 Z" fill="#b8291e" opacity="0.65"/>
+      </svg>
+    </div>
+
+    <!-- =========================================================
+         ORIGINAL SHORT STORY PREVIEW — 『おくちゃん』 (Opt-In Folded)
+         ========================================================= -->
+    <section class="story-section" id="story-01" aria-labelledby="story-title">
+      <div class="wrap">
+        <!-- Parted Fusuma Closet Bridge -->
+        <div class="story-bridge" aria-hidden="true">
+          <div class="story-bridge__slit">
+            <svg viewBox="0 0 170 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="closetGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="3.2"/>
+                </filter>
+              </defs>
+              <!-- Parted dark indigo fusuma doors -->
+              <rect x="0" y="4" width="68" height="46" fill="#18283e" stroke="#324a6b" stroke-width="1"/>
+              <rect x="102" y="4" width="68" height="46" fill="#18283e" stroke="#324a6b" stroke-width="1"/>
+              <rect x="57" y="21" width="5" height="12" rx="1.5" fill="#0b1320" stroke="#4a698f" stroke-width="0.9"/>
+              <rect x="108" y="21" width="5" height="12" rx="1.5" fill="#0b1320" stroke="#4a698f" stroke-width="0.9"/>
+              <!-- Deep closet dark gap -->
+              <rect x="68" y="4" width="34" height="46" fill="#05080e"/>
+              <!-- Pale face-like mist far in the back -->
+              <ellipse cx="85" cy="25" rx="7" ry="9" fill="#ece4d4" opacity="0.18" filter="url(#closetGlow)"/>
+              <line x1="85" y1="46" x2="85" y2="70" stroke="#dc4336" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <p class="story-bridge__en">THROUGH THE FUSUMA GAP — ORIGINAL SHORT STORY</p>
+          <p class="story-bridge__tc" lang="zh-Hant">推開拉門縫隙——原創怪談短篇</p>
+        </div>
+
+        <article class="story-paper" id="storyPaper">
+          <header class="story-header">
+            <div class="story-header__main">
+              <div class="story-kicker">ORIGINAL SHORT STORY — 01 // PREVIEW</div>
+              <h2 class="story-title" id="story-title">Oku-chan</h2>
+              <p class="story-title__sub">
+                <span lang="zh-Hant">《奧醬》</span>
+                <span class="story-title__jp-tag" lang="ja">原題：『おくちゃん』</span>
+              </p>
+              <div class="story-ruler" aria-hidden="true">
+                <span>DEPTH 78 cm</span>
+                <span class="story-ruler__line"></span>
+                <span>WASHITSU EAST OSHIIRE</span>
+              </div>
+              <div class="story-meta-row">
+                <span>Japanese Original · ~7 min read</span>
+                <span lang="zh-Hant">折疊導讀／點擊展開</span>
+              </div>
+            </div>
+            <div class="story-header__vertical" aria-hidden="true" lang="ja">おくちゃん</div>
+          </header>
+
+          <!-- Opening Hook Line -->
+          <p class="story-opening">"The closet was only 78 centimeters deep."</p>
+          <p class="story-opening__bilingual">
+            <span lang="ja">押入れの奥行きは、七十八センチしかなかった。</span> / <span lang="zh-Hant">壁櫥的深度，只有七十八公分。</span>
+          </p>
+
+          <!-- Folded Opt-In Preview -->
+          <div class="story-preview" id="storyPreview">
+            <p class="story-preview__tease">
+              No matter how many times she measures it with a steel tape, it stops at seventy-eight centimeters. Yet the child who used to sit across from her inside the dark closet was always much farther away—small and pale, floating at the far end of an impossible darkness.
+            </p>
+            <div class="story-preview__actions">
+              <button
+                type="button"
+                class="story-read-btn"
+                id="storyOpenBtn"
+                aria-expanded="false"
+                aria-controls="storyPanel"
+              >
+                <span>Open Synopsis &amp; Cultural Guide</span>
+                <span aria-hidden="true">↓</span>
+              </button>
+              <span class="story-preview__hint" lang="zh-Hant">點擊展開英文簡介與日文全文連結</span>
+            </div>
+          </div>
+
+          <!-- Expanded Synopsis & Link to Full Japanese Text (Hidden by Default) -->
+          <div class="story-panel" id="storyPanel" hidden>
+            <div class="story-synopsis">
+              <p>
+                Clearing out her family's forty-year-old house for sale, a thirty-four-year-old woman checks the real-estate floorplan—and notices an unlabeled, doorless rectangle drawn right behind the tatami room's <em>oshiire</em> closet. The agent laughs it off as sealed-off dead space beneath the stairs. When she empties the closet and taps the back plywood panel, it answers with a hollow knock.
+              </p>
+              <p>
+                The sound wakes a buried childhood memory: a quiet playmate she called "Oku-chan" ("the one in the back"), who only existed when the <em>fusuma</em> sliding doors were pulled completely shut with not even a centimeter of light leaking in. Oku-chan smelled of camphor mothballs, knew everything happening inside the house, and once reached across the dark with a cold, dust-gritty hand.
+              </p>
+              <p>
+                Visiting her aging mother at a group home—and later flipping through yellowing childhood photo albums from her Shichi-Go-San shrine visits—she uncovers an unsettling detail about what she used to say whenever she crawled into that closet, and a small discrepancy in her own face that refuses to add up.
+              </p>
+
+              <div class="story-synopsis__tc" lang="zh-Hant">
+                <span class="story-synopsis__tc-label">TRADITIONAL CHINESE NOTE // 繁體中文導讀</span>
+                整理即將出售的四十歲老家時，主角在平面圖上發現和室壁櫥後方多出一塊沒有門的空白區域。重測僅七十八公分的壁櫥深度，喚醒了童年只在拉門完全密閉時才出現的玩伴「奧醬（おくちゃん）」，以及相簿裡與母親記憶中令人背脊發涼的錯位。
+              </div>
+            </div>
+
+            <div class="story-glossary">
+              <p class="story-glossary__title">CULTURAL NOTES FOR READERS // 日常背景小記</p>
+              <ul>
+                <li><strong>Oshiire (押入れ) &amp; Fusuma (襖):</strong> A deep built-in Japanese closet used to store folded futons, hidden behind opaque paper-covered sliding doors—often a child's secret hideout.</li>
+                <li><strong>Tadaima / Ittekimasu:</strong> Everyday Japanese phrases spoken at the front door ("I'm home" when returning, "I'm heading out" when leaving). Hearing them reversed inside a closet changes everything.</li>
+              </ul>
+            </div>
+
+            <div class="story-cta-box">
+              <p class="story-cta-box__note">
+                The complete original short story <strong>『おくちゃん』</strong> is published in Japanese on our sister archive. Follow the link below to read the full text.
+              </p>
+              <a
+                class="story-cta-link"
+                href="https://swimukichi.github.io/things-that-should-not-be-there/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Read the Full Japanese Original (『おくちゃん』全文) ↗</span>
+              </a>
+            </div>
+
+            <footer class="story-end">
+              <span>Original Short Story #01 — Preview</span>
+              <div>
+                <button type="button" class="story-close-btn" id="storyCloseBtn">Fold Preview ↑</button>
+                <span class="story-end__mark" lang="ja">了</span>
+              </div>
+            </footer>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Colophon Footer (No Memo / About Section) -->
+  <footer class="colophon">
+    <div class="wrap">
+      <div class="colophon__copy">
+        <span class="colophon__brand">
+          THINGS THAT SHOULD NOT BE THERE
+          <span class="colophon__sub" lang="zh-Hant">— 不該存在的東西</span>
+          <span class="colophon__sub" lang="ja">— 綻びの収集箱</span>
+        </span>
+        <span>
+          OVERSEAS #01 ·
+          <a class="colophon__jp-link" href="https://swimukichi.github.io/things-that-should-not-be-there/" target="_blank" rel="noopener noreferrer">Japanese Edition ↗</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var progressFill = document.getElementById('progressFill');
+      var backTop = document.getElementById('backTop');
+      var storySection = document.getElementById('story-01');
+      var storyPreview = document.getElementById('storyPreview');
+      var storyPanel = document.getElementById('storyPanel');
+      var storyOpenBtn = document.getElementById('storyOpenBtn');
+      var storyCloseBtn = document.getElementById('storyCloseBtn');
+
+      function onScroll() {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressFill) {
+          progressFill.style.width = pct.toFixed(1) + '%';
+        }
+        if (backTop) {
+          backTop.classList.toggle('is-visible', scrollTop > 480);
+        }
+      }
+
+      function setStoryOpen(isOpen, scrollBack) {
+        if (!storyPreview || !storyPanel) return;
+        storyPreview.hidden = isOpen;
+        storyPanel.hidden = !isOpen;
+        if (storyOpenBtn) {
+          storyOpenBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+        if (!isOpen && scrollBack && storySection) {
+          storySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        onScroll();
+      }
+
+      if (storyOpenBtn) {
+        storyOpenBtn.addEventListener('click', function () {
+          setStoryOpen(true, false);
+        });
+      }
+
+      if (storyCloseBtn) {
+        storyCloseBtn.addEventListener('click', function () {
+          setStoryOpen(false, true);
+        });
+      }
+
+      if (backTop) {
+        backTop.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>
